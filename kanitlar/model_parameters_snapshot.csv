@@ -1,0 +1,114 @@
+"BlockPath","Parameter","RecordedValue"
+"grid_pq_master","SolverType","Fixed-step"
+"grid_pq_master","Solver","FixedStepDiscrete"
+"grid_pq_master","FixedStep","1/2560000"
+"grid_pq_master","StartTime","0"
+"grid_pq_master","StopTime","0.1"
+"grid_pq_master/Model_Secimi","EviriciTipi","Anahtarlamali"
+"grid_pq_master/PV Array","Nser","30"
+"grid_pq_master/PV Array","Npar","13"
+"grid_pq_master/PV Array","Vm","29"
+"grid_pq_master/PV Array","Im","7.35"
+"grid_pq_master/PV Array","Voc","36.3"
+"grid_pq_master/PV Array","RobustModel","on"
+"grid_pq_master/Series RLC Branch 3","BranchType","C"
+"grid_pq_master/Series RLC Branch 3","Capacitance","1200e-6"
+"grid_pq_master/Series RLC Branch 3","Setx0","off"
+"grid_pq_master/Series RLC Branch 3","InitialVoltage","0"
+"grid_pq_master/PV_Evirici","ModelType","Switching devices"
+"grid_pq_master/PV_Evirici","Ron","1e-3"
+"grid_pq_master/PV_Evirici","Rs","1e6"
+"grid_pq_master/PV_Evirici","Cs","inf"
+"grid_pq_master/PV_Evirici","Vforward","[0,0]"
+"grid_pq_master/PV_PWM","Fc","10000"
+"grid_pq_master/PV_PWM","Ts","1/2560000"
+"grid_pq_master/PV_PWM","SamplingTechnique","Natural"
+"grid_pq_master/PV_PWM","Pc","0"
+"grid_pq_master/PV_PWM","ModulatingSignals","off"
+"grid_pq_master/Kontrol_PLL","Ts","1/20000"
+"grid_pq_master/Kontrol_PLL","ParK","[180, 3200, 1]"
+"grid_pq_master/Kontrol_PLL","Par_Init","[0 50]"
+"grid_pq_master/powergui","SimulationMode","Discrete"
+"grid_pq_master/powergui","SampleTime","1/2560000"
+"grid_pq_master/powergui","SolverType","Tustin/Backward Euler (TBE)"
+"grid_pq_master/powergui","Interpol","off"
+"grid_pq_master/powergui","AutomaticDiscreteSolvers","off"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","UNITS","SI"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","NominalPower","[ 500e3 , 50 ]"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","Winding1","[400 0.0016000000000000001 2.0371834681157987e-05]"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","Winding2","[25000 6.25 0.079577479223273392]"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","Rm","160"
+"grid_pq_master/Three-Phase
+Transformer
+(Two Windings)","Lm","0.50929581789406508"
+"grid_pq_master/Three-Phase
+Series RLC Branch","BranchType","RL"
+"grid_pq_master/Three-Phase
+Series RLC Branch","Resistance","3.8967187499999998"
+"grid_pq_master/Three-Phase
+Series RLC Branch","Inductance","0.0089014364952902728"
+"grid_pq_master/Three-Phase
+Series RLC Branch1","BranchType","L"
+"grid_pq_master/Three-Phase
+Series RLC Branch1","Resistance","1"
+"grid_pq_master/Three-Phase
+Series RLC Branch1","Inductance","0.00053481343740732323"
+"grid_pq_master/Three-Phase
+Series RLC Branch2","BranchType","L"
+"grid_pq_master/Three-Phase
+Series RLC Branch2","Resistance","1"
+"grid_pq_master/Three-Phase
+Series RLC Branch2","Inductance","2.2571809418088311e-05"
+"grid_pq_master/Three-Phase
+Series RLC Load","NominalVoltage","400"
+"grid_pq_master/Three-Phase
+Series RLC Load","NominalFrequency","50"
+"grid_pq_master/Three-Phase
+Series RLC Load","ActivePower","30.252516878158275"
+"grid_pq_master/Three-Phase
+Series RLC Load","InductivePower","0"
+"grid_pq_master/Three-Phase
+Series RLC Load","CapacitivePower","4156.2047955532789"
+"grid_pq_master/Three-Phase
+Series RLC Load1","NominalVoltage","400"
+"grid_pq_master/Three-Phase
+Series RLC Load1","ActivePower","7200"
+"grid_pq_master/Three-Phase
+Series RLC Load1","InductivePower","3487.119"
+"grid_pq_master/Three-Phase
+Series RLC Load1","LoadType","constant Z"
+"grid_pq_master/Type4_Ruzgar","nom","[18450 730 50]"
+"grid_pq_master/Type4_Ruzgar","Nb_wt","1"
+"grid_pq_master/Type4_Ruzgar","mec","[0.62770683990928311 0.01 1]"
+"grid_pq_master/Type4_Ruzgar","H_WT","5.0979361575874762"
+"grid_pq_master/Type4_Ruzgar","Pmec1","16605"
+"grid_pq_master/Type4_Ruzgar","Ts","1/64000"
+"grid_pq_master/Type4_Ruzgar","Vnom","400"
+"grid_pq_master/Type4_Ruzgar","Vdc_nom","1100"
+"grid_pq_master/Three-Phase Breaker","InitialState","open"
+"grid_pq_master/Three-Phase Breaker","SwitchA","off"
+"grid_pq_master/Three-Phase Breaker","SwitchB","off"
+"grid_pq_master/Three-Phase Breaker","SwitchC","off"
+"grid_pq_master/Three-Phase Breaker","SwitchTimes","[2 3]"
+"grid_pq_master/Three-Phase
+V-I Measurement","VoltageMeasurement","phase-to-ground"
+"grid_pq_master/Three-Phase
+V-I Measurement","CurrentMeasurement","yes"
+"grid_pq_master/Three-Phase
+V-I Measurement","Vpu","off"
+"grid_pq_master/Three-Phase
+V-I Measurement","Ipu","off"
+"grid_pq_master/PCC_Akim_Kaydi","VariableName","pq_IPCC"
+"grid_pq_master/PCC_Akim_Kaydi","SampleTime","-1"
+"grid_pq_master/PCC_Akim_Kaydi","Decimation","1"
+"grid_pq_master/PCC_Akim_Kaydi","SaveFormat","Timeseries"

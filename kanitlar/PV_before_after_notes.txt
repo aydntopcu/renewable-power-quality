@@ -1,0 +1,44 @@
+HISTORICAL COMPARISON: 7 OCTOBER / 31 OCTOBER MODEL VERSIONS.
+The after trace below is NOT the final 2 November PCC-measurement model.
+Use the current irradiance/PV tables and LCL2 half-step summary for later revisions.
+
+PV BEFORE/AFTER COMPARISON — RECORD PROVENANCE AND LIMITS
+
+Purpose
+Recorded evidence for the supervisor's requested before/after comparison of PV current behaviour. This is a comparison of model versions, not a controlled single-parameter experiment or full model validation.
+
+Before record
+Source: kontrol_20261007_161017_401(1).mat (uploaded copy of kontrol_20261007_161017_401.mat).
+Fields: pq_latest.pq_Ipv.t/value and pq_latest.pq_Vpv.t/value.
+Analysis window: 0.3–0.5 s, consistent with the saved analysisStart_s = 0.3 s.
+Current detail window: 0.3500–0.3502 s.
+Saved inputs: 1000 W/m² irradiance, 12 m/s wind; 0.6 s run.
+Recorded step and saved solver/powergui step: 1/256000 s.
+Old wind branch: induction-machine system; saved machine nominal settings [18450 400 50], mechanical [0.05 0.005879 2].
+
+After record
+Source: PV_sonrasi_grafik_kaydi_20261031_223404_683.mat.
+Original source named in the record: isinim_anahtarlamali_20261031_143156_351.mat.
+Fields: pq_after_evidence.pq_dc_Ipv_raw.time_s/data and pq_after_evidence.pq_Vdc_control.time_s/data.
+Analysis window: 0.9–1.1 s, before the imposed irradiance ramp beginning at 1.2 s.
+Current detail window: 1.0000–1.0002 s.
+Saved model: grid_pq_master.slx; Switching devices PV converter, 10 kHz PWM; Type 4 wind branch.
+Inputs in the displayed window: 1000 W/m² irradiance, 11 m/s wind.
+Electrical/powergui step: 1/1024000 s; Type 4 step: 1/64000 s.
+This 2.3 s run is a PV control stress test; it does not establish settled operation of the complete wind system.
+
+Processing
+No filtering, signal rescaling, interpolation-based time stretching, or current sample decimation was applied to the plotted current traces. The displayed current panels are short excerpts of the source samples; the inset repeats the after trace with an expanded vertical scale. The main current panels share identical y-axis limits. Voltage panels use individual voltage-axis limits and explicitly labelled absolute windows.
+CSV statistics use the full 0.2 s windows, not the short current-detail excerpts. Means and RMS deviations use trapezoidal time integration divided by window duration. Instantaneous PV power is V(t)*I(t); voltage is interpolated onto the current timestamps only for that calculation. Negative sample counts are recorded sample counts, not disturbance-event counts.
+
+Interpretation
+The old record contains large negative/positive current excursions. Those excursions are absent from the displayed after window, while the mean operating voltage is near the 870 V reference. No negative current samples occur in that after window.
+Wind speed/type, network/model settings, control, sampling step and analysis time differ between versions. The observed change must not be attributed exclusively to one modification. Normal switching ripple remains in the revised switching model. These files do not establish full time-step convergence, harmonic compliance, warning-free execution, or overall project completion.
+
+Suggested English caption (choose the next figure number in the report)
+Figure X. Recorded PV current and DC voltage before and after model revision. Panels (a) and (b) show 0.2 ms current excerpts with identical main-axis limits; the inset expands the revised-current scale. Panels (c) and (d) show the corresponding 0.2 s voltage-analysis windows. Both windows use 1000 W/m² irradiance; wind speed is 12 m/s before and 11 m/s after revision. The wind model and other model settings also differ between versions.
+
+Turkce not
+Bu grafik, eski kayittaki buyuk isaret degistiren PV akiminin guncel kaydin incelenen penceresinde gorulmedigini belgeler. Tum sayisal dalgalanmalarin giderildigi veya harmoniklerin dogrulandigi anlamina gelmez. CSV'deki RMS sapma, akimin kendi zaman agirlikli ortalamasina gore hesaplanmistir; akim referans takip hatasi veya THD degildir.
+
+

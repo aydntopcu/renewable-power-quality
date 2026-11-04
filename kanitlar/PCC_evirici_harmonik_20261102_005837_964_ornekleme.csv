@@ -1,0 +1,4 @@
+Signal,Samples,Start_s,End_s,SampleInterval_us,MaxTimingJitter_s,SamplingFrequency_Hz
+PCC voltage,5888001,0,2.3,0.390625,3.46034240656181e-16,2560000
+Inverter-side current,5888001,0,2.3,0.390625,3.46034240656181e-16,2560000
+Net PCC current,5888001,0,2.3,0.390625,3.46034240656181e-16,2560000

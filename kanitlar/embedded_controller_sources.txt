@@ -1,0 +1,114 @@
+
+===== Akim_Kontrol_Deneyi/dq_PI =====
+function [mabc,diag] = current_step(u)
+%#codegen
+% u: Iabc(1:3), Vcabc(4:6), Vdc(7), theta(8), t(9),
+%    IdCommand(10), enable(11), PLLfrequency(12).
+persistent zd zq wasEnabled
+if isempty(zd)
+    zd=0.0;zq=0.0;wasEnabled=false;
+end
+mabc=zeros(3,1);diag=zeros(10,1);
+L=0.00053481343740732323;Ts=1/20000;
+wn=2*pi*100;Kp=2*.707*wn*L;Ki=wn*wn*L;Kaw=wn;
+theta=u(8);t=u(9);vdc=u(7);w=2*pi*u(12);
+s=sin(theta);c=cos(theta);
+ia=(2*u(1)-u(2)-u(3))/3;ib=(u(2)-u(3))/sqrt(3);
+va=(2*u(4)-u(5)-u(6))/3;vb=(u(5)-u(6))/sqrt(3);
+id=ia*s-ib*c;iq=ia*c+ib*s;
+vcd=va*s-vb*c;vcq=va*c+vb*s;
+enabled=(u(11)>.5)&&(t>=.15)&&(vdc>200);
+idref=0.0;
+if enabled
+    idref=min(max(u(10),0),170)*min(max((t-.15)/.05,0),1);
+end
+ed=idref-id;eq=-iq;
+sat=false;
+if ~enabled
+    % Mevcut 50 Hz dahili modulasyonun baslangic referansi.
+    for k=1:3
+        mabc(k)=.7508014537266448*sin(2*pi*50*t-(k-1)*2*pi/3);
+    end
+    zd=0.0;zq=0.0;wasEnabled=false;
+else
+    if ~wasEnabled
+        % Devralma aninda integratorleri onceki gerilim komutuna esle.
+        oldabc=zeros(3,1);
+        for k=1:3
+            oldabc(k)=.7508014537266448*vdc/2* ...
+                sin(2*pi*50*t-(k-1)*2*pi/3);
+        end
+        olda=(2*oldabc(1)-oldabc(2)-oldabc(3))/3;
+        oldb=(oldabc(2)-oldabc(3))/sqrt(3);
+        oldd=olda*s-oldb*c;oldq=olda*c+oldb*s;
+        zd=oldd-vcd+w*L*iq-Kp*ed;
+        zq=oldq-vcq-w*L*id-Kp*eq;
+    end
+    vd=vcd-w*L*iq+Kp*ed+zd;
+    vq=vcq+w*L*id+Kp*eq+zq;
+    vmax=.95*vdc/2;
+    amplitude=sqrt(vd*vd+vq*vq);
+    scale=1.0;
+    if amplitude>vmax
+        scale=vmax/amplitude;sat=true;
+    end
+    vds=vd*scale;vqs=vq*scale;
+    zd=zd+Ts*(Ki*ed+Kaw*(vds-vd));
+    zq=zq+Ts*(Ki*eq+Kaw*(vqs-vq));
+    alpha=vds*s+vqs*c;beta=-vds*c+vqs*s;
+    mabc(1)=2*alpha/vdc;
+    mabc(2)=2*(-alpha/2+sqrt(3)*beta/2)/vdc;
+    mabc(3)=2*(-alpha/2-sqrt(3)*beta/2)/vdc;
+    wasEnabled=true;
+end
+diag(1)=id;diag(2)=iq;diag(3)=idref;diag(4)=0;
+diag(5)=vdc;diag(6)=max(abs(mabc));diag(7)=double(enabled);
+diag(8)=double(sat);diag(9)=vcd;diag(10)=vcq;
+end
+
+
+===== DC_Gerilim_Kontrolu/Vdc_PI =====
+function [idref,diag]=dc_step(u)
+%#codegen
+% u: Vdc(1), Ipv(2), Vcabc(3:5), theta(6), zaman(7).
+persistent vf pf zv startV lastRef started vdf
+if isempty(vf)
+    vf=u(1);pf=0.0;zv=0.0;startV=870.0;lastRef=10.0;started=false;
+    vdf=400/sqrt(3)*sqrt(2);
+end
+Ts=1/20000;C=1200e-6;V0=870.0;wn=2*pi*5;
+vdnom=400/sqrt(3)*sqrt(2);
+g=1.5*vdnom/(C*V0);Kp=2*wn/g;Ki=wn*wn/g;Kaw=wn;
+vdc=u(1);ipv=u(2);theta=u(6);t=u(7);
+vf=vf+Ts/(.001+Ts)*(vdc-vf);
+pf=pf+Ts/(.002+Ts)*(vdc*ipv-pf);
+alpha=(2*u(3)-u(4)-u(5))/3;beta=(u(4)-u(5))/sqrt(3);
+vcd=alpha*sin(theta)-beta*cos(theta);
+vdf=vdf+Ts/(.01+Ts)*(vcd-vdf);
+den=1.5*max(vdf,200.0);
+iff=max(pf,0.0)/den;
+active=(t>=.25)&&(vdc>300.0)&&(vcd>200.0);
+vref=vf;idref=10.0;limited=false;
+if ~active
+    started=false;zv=0.0;lastRef=10.0;
+else
+    if ~started
+        startV=vf;zv=10.0-iff;started=true;
+    end
+    progress=min(max((t-.25)/.5,0.0),1.0);
+    vref=startV+(870.0-startV)*progress;
+    e=vf-vref;
+    request=iff+Kp*e+zv;
+    bounded=min(max(request,0.0),170.0);
+    idref=min(max(bounded,lastRef-5000*Ts),lastRef+5000*Ts);
+    limited=abs(idref-request)>1e-8;
+    zv=zv+Ts*(Ki*e+Kaw*(idref-request));
+    lastRef=idref;
+end
+diag=zeros(10,1);
+diag(1)=vdc;diag(2)=vf;diag(3)=vref;diag(4)=ipv;
+diag(5)=pf;diag(6)=idref;diag(7)=iff;diag(8)=vf-vref;
+diag(9)=double(limited);diag(10)=double(active);
+end
+
+

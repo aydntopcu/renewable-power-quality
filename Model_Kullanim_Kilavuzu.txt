@@ -1,0 +1,46 @@
+MODEL KULLANIM KILAVUZU
+Zehra Aydan Topcu | 2 Kasim 2026
+
+Model: grid_pq_master.slx. Iki PV secenegi ayni sebekeyi kullanir.
+Type4 ruzgar her iki secenekte ortalama modeldir. Veri seti/ML asamasina gecilmedi.
+MATLAB/Simulink R2024b ve Simscape Electrical Specialized Power Systems gerekir.
+
+ILK KONTROL
+MATLAB Current Folder bu paket olsun. Ayni adli model baska klasorden acik olmamali.
+clear pq_tek_model
+addpath(pwd,'-begin');
+which pq_tek_model
+pq_durum = pq_tek_model('kontrol');
+Bu komut simulasyon baslatmaz. Model secimi, temel baglanti, kod ve zamanlama kaydini denetler.
+
+ISTEGE BAGLI YENIDEN URETIM
+pq_kisa_ort = pq_tek_model('kisa','ortalama');
+pq_kisa_pwm = pq_tek_model('kisa','anahtarlamali');
+Her biri sifirdan 0.1 s baslangic kosusu; kararli durum dogrulamasi degildir.
+pq_ort = pq_tek_model('isinim','ortalama');
+pq_pwm = pq_tek_model('isinim','anahtarlamali');
+Isinim kosulari 2.3 s, 1000->500->1000 W/m2, 50 ms rampalar, ruzgar 11 m/s.
+Bu hizli giris kontrol stres testidir; fiziksel bulut senaryosu degildir.
+Mod secimi SLX kopyasina kaydedilir. Kosularin suresi bilgisayara baglidir.
+
+GUNCEL AYARLAR
+Anahtarlamali elektrik/powergui/PWM: 1/2560000 s = 0.390625 us.
+Ortalama elektrik/powergui: 1/320000 s = 3.125 us.
+Kontrol/PLL: 1/20000 s = 50 us. Tasiyici 10 kHz, Natural, Pc=0 derece.
+Type4: 1/64000 s. L1=0.534813437407 mH, L2=0.0225718094181 mH.
+870 V sabit DC referansi; MPPT uygulanmadi. Ayrintilar PARAMETRE_KAYNAKLARI.csv icinde.
+
+KANITLAR VE SINIRLAR
+kanitlar/collection_manifest.csv secilmis sonuc dosyalarinin kaynagini ve kapsamlarini listeler.
+kanitlar/embedded_controller_sources.txt ve model_parameters_snapshot.csv mevcut SLXten okunmustur.
+PV_before_after.* 7 Ekim / 31 Ekim surumlerinin tarihsel karsilastirmasidir; son modelin izi degildir.
+Son surum ortalama/PWM karsilastirmasi ve model tabanli harmonik/ara-harmonik tablolar kanitlar klasorundedir.
+Buyuk ham sonuc dosyalari arsive alinmadi. Analizleri bastan calistirmak icin ilgili ham kayitlar gerekir.
+Bazi kaynak yollar arsiv kayitlarinda ogrencinin bilgisayarina aittir; calisma bagimliligi gibi kullanilmaz.
+70 s sabit/bulut/ruzgar kosulari zaten tamamlanmistir; incelemek icin yeniden kosmak gerekmez.
+Model yapisini olusturan eski guncelleme betikleri, yedekler, cache ve Workspace dosyalari bu arsivde yoktur.
+Guncel SLX degerleri modelde kayitlidir; eski modelin referans betigi bu pakete dahil degildir.
+IEEE 519 TDD icin bagimsiz maksimum talep tanimli degil. 11.547 A brut LV yuk tabani yalniz kosullu hesap varsayimidir.
+IEEE 1547 on karsilastirmasi, model akim tabanindadir; RPA/AC plaka akimi veya sertifikasyon dogrulamasi degildir.
+Pasif LCL kutuplari tam sayisal kapali cevrim kararlilik kaniti degildir. Kisa kosu Type4 kararli durum testi degildir.
+Ayrintili teknik kapsam Model_Gelistirme_ve_Deney_Sonuclari.md icindedir. SHA256SUMS.txt yalniz bu arsive secilen dosyalari kapsar.

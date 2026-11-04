@@ -1,0 +1,12 @@
+{
+  "reviewDate": "2026-11-02",
+  "R_ohm": 0.0041975599999999995,
+  "L_H": 4.3022437105110281E-5,
+  "X_over_R": 3.2199414028374438,
+  "ApproxSsc_MVA": 11.30526131064024,
+  "modelSHA256": "66e3fd5a1d39e4cbdc275feec0c84d545c8e412934a08f8abcadc07d41631697",
+  "runnerSHA256": "180e57ab63e281d8d601a3708bb59bc584d42ebc91fea3de5119421bb4741a14",
+  "validationStatus": "SELECTED_TESTS_RECORDED_NO_FULL_COMPLIANCE",
+  "MATLAB_simulation_started": false,
+  "scope": "Parameter/source export and selected file collection; no simulation or full compliance verdict."
+}

@@ -1,0 +1,8 @@
+
+/grid_pq_master.slx -text
+/pq_*.m -text
+/kanitlar/** -text
+/PARAMETRE_KAYNAKLARI.csv -text
+/SHA256SUMS.txt -text
+/Model_Kullanim_Kilavuzu.txt -text
+/Model_Gelistirme_ve_Deney_Sonuclari.md -text
