@@ -5,9 +5,13 @@ Danışman — Öğr. Gör. Basri Erdoğan
 
 Proje, PV ve rüzgâr üretimi içeren bir dağıtım şebekesinde güç kalitesi olaylarını ve fiziksel nedenlerin PCC gerilim ve akım kayıtlarından ayırt edilebilirliğini inceler.
 
-## Güncel çalışma modeli
+## Ana model
 
-Bitirme projesinin güncel çalışma modeli [`dogrulama_r2024b/grid_pq_master.slx`](dogrulama_r2024b/grid_pq_master.slx). Model, danışmanın yedi iyileştirmesini içerir ve PV eviricisi anahtarlamalı, simülasyon modu Accelerator olarak ev ve okul bilgisayarlarında MATLAB R2024b ile doğrulanmıştır. Rüzgâr kolu ortalama Tip 4 modelidir.
+[**Anahtarlamalı PV modeli — MATLAB R2024b, Accelerator**](dogrulama_r2024b/grid_pq_master.slx)
+
+Bitirme projesinin güncel simülasyon ve deney modeli `dogrulama_r2024b/grid_pq_master.slx` dosyasıdır. Model, danışmanın yedi iyileştirmesini içerir. PV eviricisi `Switching devices`, simülasyon modu `Accelerator` olarak ayarlanmıştır. Rüzgâr kolu ortalama Tip 4 modelidir.
+
+Accelerator modu önce 2 Kasım çalışma kopyasında denendi, ardından iyileştirilmiş anahtarlamalı modele uygulandı. Ev bilgisayarında aynı rüzgâr hamlesi senaryosunun kayıt dahil süresi Normal modda 64 dk 34 sn, Accelerator tekrarında 26 dk 28 sn oldu. Okul bilgisayarındaki dört pilot deney de bu anahtarlamalı modelle tamamlandı.
 
 ### R2024b ile kısa doğrulama
 
@@ -26,7 +30,9 @@ save('kisa_kontrol.mat', 'sonuc', '-v7.3');
 
 Beklenen çıktı, PCC'nin üç faz gerilimi ve net akımı için 12,8 kHz'de faz başına 3.840 örnektir. Bu kısa koşu modelin açıldığını, simülasyonun çalıştığını ve ölçüm kayıtlarının yazıldığını kontrol eder.
 
-## 2 Kasım 2026 teslimi
+## Arşiv
+
+### 2 Kasım 2026 teslimi
 
 [`grid_pq_master.slx`](arsiv/2026-11-02/grid_pq_master.slx), danışmana gönderilen 2 Kasım sürümüdür. Ortalama ve anahtarlamalı PV seçeneklerini içerir. Bu teslimde DC bara referansı 870 V, aktif akım referansı sınırı 170 A'dır. Güncel çalışma modelinde sınır 200 A olarak uygulanmıştır.
 
@@ -56,6 +62,6 @@ pq_pwm = pq_tek_model('isinim','anahtarlamali');
 
 Deney ve mod seçimi işlemleri model seçeneğini kaydedebilir. Sonuçlar `sonuclar` klasörüne yazılır. Ham kayıttan analiz yapan betikler ilgili sonuç dosyalarını ayrıca gerektirir.
 
-## Önceki model dosyaları
+### Önceki model dosyaları
 
 [Önceki model ve çalıştırma betikleri](arsiv/onceki_surum/) aynı klasörde bulunur. Bu sürümü çalıştırmak için MATLAB Current Folder olarak arşiv klasörünü seçin.
