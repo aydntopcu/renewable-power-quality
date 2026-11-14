@@ -59,3 +59,25 @@ Veri seti üretimi ve makine öğrenmesi eğitimi henüz başlamamıştır.
 ## Önceki sürüm dosyaları
 grid_pq_model.slx, proje_analizi.m ve referanslari_uygula.m önceki model sürümüne aittir.
 Bu dosyalar güncel master modelin çalıştırma sırasına dahil değildir; referanslari_uygula.m güncel modele uygulanmamalıdır.
+
+
+## R2024b Switching Model
+
+The `dogrulama_r2024b` folder contains the switching model tested in MATLAB
+R2024b with Simulink, Simscape Electrical (Specialized Power Systems), and
+Stateflow. The model uses Accelerator mode.
+
+In MATLAB R2024b, set Current Folder to `dogrulama_r2024b` and run the
+following commands in a fresh session:
+
+```matlab
+load_system(fullfile(pwd, 'grid_pq_master.slx'));
+olay = struct('ad', 'kisa_kontrol', 'sure_s', 0.3);
+ayar = struct('oturma_s', 0.2, 'olcer', true, ...
+    'kayitlar', {{'V_sag', 'pq_IPCC'}});
+sonuc = pq_ornek_kos_accel(olay, ayar);
+save('kisa_kontrol.mat', 'sonuc', '-v7.3');
+```
+
+The short verification run records three-phase PCC voltage and current.
+The expected record length is 3,840 samples per phase at 12.8 kHz.
