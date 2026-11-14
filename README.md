@@ -58,4 +58,4 @@ Deney ve mod seçimi işlemleri model seçeneğini kaydedebilir. Sonuçlar `sonu
 
 ## Önceki model dosyaları
 
-`grid_pq_model.slx`, `proje_analizi.m` ve `referanslari_uygula.m` önceki model sürümüne aittir. Bu dosyaların kullanım akışı kendi sürümleri içindir.
+[Önceki model ve çalıştırma betikleri](arsiv/onceki_surum/) aynı klasörde bulunur. Bu sürümü çalıştırmak için MATLAB Current Folder olarak arşiv klasörünü seçin.
