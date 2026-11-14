@@ -28,17 +28,17 @@ Beklenen çıktı, PCC'nin üç faz gerilimi ve net akımı için 12,8 kHz'de fa
 
 ## 2 Kasım 2026 teslimi
 
-Depo kökündeki [`grid_pq_master.slx`](grid_pq_master.slx), danışmana gönderilen 2 Kasım sürümüdür. Ortalama ve anahtarlamalı PV seçeneklerini içerir. Bu teslimde DC bara referansı 870 V, aktif akım referansı sınırı 170 A'dır. Güncel çalışma modelinde sınır 200 A olarak uygulanmıştır.
+[`grid_pq_master.slx`](arsiv/2026-11-02/grid_pq_master.slx), danışmana gönderilen 2 Kasım sürümüdür. Ortalama ve anahtarlamalı PV seçeneklerini içerir. Bu teslimde DC bara referansı 870 V, aktif akım referansı sınırı 170 A'dır. Güncel çalışma modelinde sınır 200 A olarak uygulanmıştır.
 
-- [Model kullanım kılavuzu](Model_Kullanim_Kilavuzu.txt)
-- [Model geliştirme ve deney sonuçları](Model_Gelistirme_ve_Deney_Sonuclari.md)
-- [Parametre kaynakları](PARAMETRE_KAYNAKLARI.csv)
-- [Doğrulama kayıtları](kanitlar/)
-- [Dosya özetleri](SHA256SUMS.txt)
+- [Model kullanım kılavuzu](arsiv/2026-11-02/Model_Kullanim_Kilavuzu.txt)
+- [Model geliştirme ve deney sonuçları](arsiv/2026-11-02/Model_Gelistirme_ve_Deney_Sonuclari.md)
+- [Parametre kaynakları](arsiv/2026-11-02/PARAMETRE_KAYNAKLARI.csv)
+- [Doğrulama kayıtları](arsiv/2026-11-02/kanitlar/)
+- [Dosya özetleri](arsiv/2026-11-02/SHA256SUMS.txt)
 
 ### 2 Kasım deneylerini yeniden çalıştırma
 
-Yeni bir MATLAB oturumunda Current Folder olarak depo kökünü seçin:
+Yeni bir MATLAB oturumunda Current Folder olarak `arsiv/2026-11-02` klasörünü seçin:
 
 ```matlab
 addpath(pwd,'-begin');
