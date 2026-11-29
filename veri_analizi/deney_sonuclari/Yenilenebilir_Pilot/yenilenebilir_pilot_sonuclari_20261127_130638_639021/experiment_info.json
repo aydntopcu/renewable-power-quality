@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "objective": "binary:logistic",
+    "n_estimators": 100,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "tree_method": "hist",
+    "random_state": 20261116,
+    "n_jobs": 1
+  },
+  "python": "3.10.8",
+  "xgboost": "3.2.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "data_sha256": "7e4b397811aa89d10f096e348180cfc8e2b44352907312f47a33c8bc18067ebe",
+  "code_sha256": "801b50a7b8e8e69416ccdb0910cb92e8452d9ff92ba4de3fd16acbb052c32387",
+  "note": "Exploratory two-target cause-presence pilot. Full 10 s, 84 signal features, only 10 matched development groups. Two independent binary models, grouped 5-fold CV; fixed hyperparameters, no model selection or tuning. 40 raised-cosine wind-profile records are never fitted; not IEC EOG. No external positive irradiance test, no field/standard conformity, no sag/flicker classification claim. Existing grid/load model unchanged. Test results must not be used for tuning then re-presented as independent."
+}

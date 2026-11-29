@@ -1,0 +1,19 @@
+{
+  "n_permutations": 199,
+  "n_training_records": 128,
+  "n_groups": 32,
+  "n_features": 96,
+  "n_folds": 4,
+  "permutation_seed": 20261129,
+  "observed_mean_fold_macro_f1": 0.9604108309990663,
+  "null_mean": 0.24254941434002206,
+  "null_sd": 0.04262978387641106,
+  "null_median": 0.2378705648926237,
+  "null_p95": 0.3119926285444861,
+  "null_max": 0.4010431604858849,
+  "n_null_ge_observed": 0,
+  "corrected_p_value": 0.005,
+  "permutation_scheme": "Independent label permutation within each matched quartet; both fit and held-out labels permuted consistently",
+  "feature_selection_repeated": false,
+  "validation_or_test_evaluated": false
+}

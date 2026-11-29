@@ -1,0 +1,14 @@
+{
+  "task": "Detector-derived sag classification",
+  "training_records": 128,
+  "evaluation_records": 256,
+  "model_hashes": {
+    "full_84": "9fbefb10c61f386d665b19c2f3ebf2dacd17b045d7b15f1d55fcb98f44f86a39",
+    "without_voltage_rms_min_81": "9355d6d42289025270381fa845396aad987c1296dfe67aa9389239be87ea0e19"
+  },
+  "model_retraining": false,
+  "threshold_tuning": false,
+  "independent_ground_truth": false,
+  "macro_f1_single_class_partition": "not reported",
+  "evaluation_sha256": "8a1090f4c4eba00bc43b733102e6f3c830b5bf4643d4f647ee6538cb6274daed"
+}

@@ -1,0 +1,4 @@
+original_partition,evaluation_status,n_runs,n_groups,accuracy,macro_f1,combined_correct,combined_total,combined_recall
+test,postdevelopment_comparison,24,6,1.0,1.0,6,6,1.0
+held_out_mild_groups,postdevelopment_comparison,88,22,0.8977272727272727,0.8958022233283558,16,22,0.7272727272727273
+separate_operating_point_comparison,postdevelopment_comparison,80,20,1.0,1.0,20,20,1.0

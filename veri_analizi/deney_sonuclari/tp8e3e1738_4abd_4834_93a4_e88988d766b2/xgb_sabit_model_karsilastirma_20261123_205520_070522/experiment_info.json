@@ -1,0 +1,24 @@
+{
+  "frozen_model_sha256": "acbce4588f1c5eb02bfb047b37b25791ff16f706c7d7076456b4c79c2ebc5a41",
+  "retrained": false,
+  "python": "3.10.8",
+  "xgboost": "3.2.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "input_sha256": {
+    "delta_rms_comparison_192.csv": "8b034a4b91a17f5ac3d271c506a9e8c3eeda6cf771b2b6d901c9150e628566f1",
+    "features_event_aligned_2s_344.csv": "edb38c84864f0182486a4a34b1ceb21f8b7937c3b142ccd5a865da71055cd354",
+    "partition_plan_727.csv": "dbc85197e9606826f9a89ccd5ed3ec16c8215c233f513a6f4423f165dc60d3d6",
+    "xgb_degisim_cv_20261123_204302_116550.zip": "dc0505a6b59c81ed52d224f0a7c541b728579b7444f4d736114fe379748c8bde",
+    "delta_rms_diagnostics_192.csv": "687561a948b4f83c23ded22d16b4f2fd3023064975422a1ad4f5a9356b0d3404"
+  },
+  "code_sha256": "7f98b55760be455b006f17ced523bb655739bc947f9d93281593c578c533eb06",
+  "classes": [
+    "referans",
+    "sebeke",
+    "yuk",
+    "sebeke_yuk"
+  ],
+  "note": "Previously inspected records, evaluated after error-informed feature development. Descriptive postdevelopment comparison, NOT independent confirmation. Model loaded unchanged; no fit, tuning, threshold adjustment, or feature selection. Requires known simulation onset and extra pre-event context."
+}

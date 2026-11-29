@@ -1,0 +1,7 @@
+,precision,recall,f1-score,support
+sebeke_cukuru,1.0,1.0,1.0,9.0
+yuk_adimi,1.0,1.0,1.0,9.0
+ruzgar_turbulansi,1.0,1.0,1.0,9.0
+accuracy,1.0,1.0,1.0,1.0
+macro avg,1.0,1.0,1.0,27.0
+weighted avg,1.0,1.0,1.0,27.0

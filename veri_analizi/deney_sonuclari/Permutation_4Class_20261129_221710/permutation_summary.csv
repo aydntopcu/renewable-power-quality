@@ -1,0 +1,2 @@
+n_permutations,n_training_records,n_groups,n_features,n_folds,permutation_seed,observed_mean_fold_macro_f1,null_mean,null_sd,null_median,null_p95,null_max,n_null_ge_observed,corrected_p_value,permutation_scheme,feature_selection_repeated,validation_or_test_evaluated
+199,128,32,96,4,20261129,0.9604108309990663,0.24254941434002206,0.04262978387641106,0.2378705648926237,0.3119926285444861,0.4010431604858849,0,0.005,Independent label permutation within each matched quartet; both fit and held-out labels permuted consistently,False,False

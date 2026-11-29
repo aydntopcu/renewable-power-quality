@@ -1,0 +1,34 @@
+SUPPLEMENTARY FROZEN MODEL EVALUATION
+Date: 2026-11-29
+
+Planned recordings: 168
+Completed recordings: 148
+Complete matched groups: 37
+Production session: 31.36 hours
+Features: 96
+Classes: 4
+
+Accuracy: 142/148 = 0.959459
+Macro-F1: 0.9593 (rounded)
+Combined recall: 32/37
+
+Source drop 8%: 46/52 correct
+Source drop 15.1%: 48/48 correct
+Source drop 19%: 48/48 correct
+
+Detected sag events: 48
+Detected swell events: 0
+Waveform-change candidates: 148
+Detector unit tests: 4/4 passed
+
+Model SHA256: acbce4588f1c5eb02bfb047b37b25791ff16f706c7d7076456b4c79c2ebc5a41
+
+No retraining or parameter tuning.
+New simulation and measurement seeds.
+Synthetic supplementary evaluation only.
+Known imposed event timing used for features.
+Not independent field-data validation.
+Waveform-change candidates are not confirmed independent transients.
+
+Raw data stored separately at:
+C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128

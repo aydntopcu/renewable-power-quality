@@ -1,0 +1,47 @@
+IKI ORNEGIN SAYISAL KONTROLU VE PENCERE KONTROLU
+23 Kasim 2026
+
+Ozet CSV, gercek MATLAB blok RMS ciktilarindan hesaplandi.
+Olay oncesi nominal aralik -0.5..-0.1 s; dusus sirasi 0.04..0.14 s;
+toparlanma sonrasi 0.5..1.5 s. Yalnizca bu araliklarin icinde kalan
+20 ms bloklar tutuldu (baslangic icin muhafazakar 20 ms pay kullanildi).
+CSV her aralikta kullanilan ilk/son blok zamanini ve blok sayisini icerir.
+Bu degerler faz A icindir; uc faza genellenmis olcum iddiasi yoktur.
+
+Toparlanma sonrasi, referans eksi birlesik kosul ortalama akimi:
+Grup013: 2.650980 A; Grup007: 8.940643 A.
+Dusus sirasinda, yalniz sebeke eksi birlesik kosul ortalama akimi:
+Grup013: 2.831532 A; Grup007: 9.536726 A.
+Dusus sirasinda, yalniz sebeke eksi birlesik kosul ortalama gerilimi:
+Grup013: 0.000839317 pu; Grup007: 0.002798764 pu.
+Bunlar akim RMS buyukluk farklaridir; aktif guc, fazor veya enerji hesabi degildir.
+Iki grubun olay oncesi (-0.04 s'den onceki) faz A blok gerilim ve akim
+RMS degerleri kendi dort kosulu arasinda birebir ayni.
+Bu iki ornekten tum veri seti icin bir sonuc cikarilmaz.
+
+MATLAB DOSYASI
+bitirme_344_pencere_kontrol.m dosyasini Bitirme_XGBoost klasorune koyun.
+MATLAB'de bitirme_344_pencere_kontrol yazin. Acilan pencerede mevcut
+kayit_envanteri_727.csv dosyasini secin. Yeni simulasyon/egitim yoktur.
+Eski ciktilar korunur. Yalnizca u56/cn ailelerindeki 344 kayit okunur.
+Her kayittan iki esit uzunluklu pencere icin AYNI 84 ozellik hesaplanir.
+Olay oncesi: nominal t0-2.2..t0-0.2 s.
+Olay hizali: nominal t0-0.2..t0+1.8 s.
+Indeksler onceki kodla ayni yuvarlama kuralini kullanir. Gercek ilk/son
+ornek zamanlari window_timestamps_344.csv dosyasinda saklanir.
+Olay baslangici simulasyon ustverisindendir; otomatik dedektor degildir.
+
+On-olay kontrolu 86 grubun her birinde tum 3 gerilim +3 akim kanalinin
+2 saniyelik ham orneklerini ve 84 ozelligini karsilastirir. Farklar sifir
+degilse otomatik olarak silinmez/tolere edilmez; incelenmek uzere yazilir.
+Grup eslesmesi degismez. Uretilen dosyalarda yeni train/test atamasi yoktur;
+mevcut partition_plan_727.csv dosyasiyla daha sonra birlestirilecektir.
+Burada MATLAB calistirilamadi; kodun gercek kayitlardaki ciktilari kontrol
+edilmelidir. Yeni zaman-penceresi karsilastirmasi ilk testler goruldukten
+sonra tasarlandigi icin ek/sonradan yapilan analiz olarak raporlanmalidir.
+
+Gonderilecek dosyalar:
+features_pre_event_2s_344.csv
+features_event_aligned_2s_344.csv
+pre_event_group_checks_86.csv
+window_timestamps_344.csv

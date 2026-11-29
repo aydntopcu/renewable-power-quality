@@ -1,0 +1,46 @@
+PROSPECTIVE TEST - 264 RECORDINGS
+Graduation Project - EE0800
+Data-Driven Analysis of the Physical Root Causes
+of Power Quality Disturbances in Renewable Energy Systems
+
+264 synthetic recordings, 66 matched groups.
+Four physical classes: reference, grid, load, grid+load.
+Sampling frequency: 12800 Hz.
+Recording duration: 10 seconds.
+96 features per recording.
+Frozen XGBoost evaluation only.
+No retraining or hyperparameter optimisation.
+
+RESULTS
+Correct predictions: 252/264.
+Accuracy: 0.954545.
+Macro-F1: 0.9544 (rounded).
+Combined-event recall: 57/66.
+All 12 errors occurred in the 8% source-drop groups.
+15.1% and 19% groups: 176/176 correct.
+
+PQ DETECTOR
+Synthetic self-tests: 4/4 passed.
+Sag events: 88.
+Swell events: 0.
+Waveform-change candidates: 264.
+
+LIMITATIONS
+Synthetic evaluation, not field validation.
+Same simulator and physical scenario family.
+Waveform-change candidates are not verified transients.
+Model scores are not calibrated probabilities.
+RMS plots support qualitative physical interpretation.
+RMS magnitude does not establish power-flow direction.
+Physical plots do not prove model decision mechanisms.
+Real waveform validation remains a separate task.
+
+RAW DATA
+C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\yeni_test_264_20261124
+Raw MAT files are retained separately.
+Raw inventory contains paths and file sizes.
+
+FIGURES
+23 FIG, 23 PNG, 23 PDF.
+
+Frozen model SHA256: acbce4588f1c5eb02bfb047b37b25791ff16f706c7d7076456b4c79c2ebc5a41

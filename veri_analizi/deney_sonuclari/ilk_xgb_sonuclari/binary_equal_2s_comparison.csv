@@ -1,0 +1,5 @@
+window,split,n,accuracy,macro_f1
+pre_event_2s,validation,18,0.4444444444444444,0.41558441558441556
+pre_event_2s,test,18,0.3888888888888889,0.38699690402476783
+event_aligned_2s,validation,18,1.0,1.0
+event_aligned_2s,test,18,1.0,1.0

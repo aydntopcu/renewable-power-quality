@@ -1,0 +1,33 @@
+{
+  "selected_feature_set": "combined_96",
+  "selection_rule": "Mean four-fold macro-F1 descending; tie fewer features then name; 12 decimal ranking",
+  "parameters": {
+    "objective": "multi:softprob",
+    "n_estimators": 100,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "tree_method": "hist",
+    "random_state": 20261116,
+    "n_jobs": 1
+  },
+  "classes": [
+    "referans",
+    "sebeke",
+    "yuk",
+    "sebeke_yuk"
+  ],
+  "cv_seed": 20261123,
+  "python": "3.10.8",
+  "xgboost": "3.2.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "input_sha256": {
+    "delta_rms_train_validation_152.csv": "4b75d3a21b3adadeba97e71a5c929ed09b3409d2ff345ff3fd32ab7c21d7d1a1",
+    "features_event_aligned_2s_344.csv": "edb38c84864f0182486a4a34b1ceb21f8b7937c3b142ccd5a865da71055cd354",
+    "partition_plan_727.csv": "dbc85197e9606826f9a89ccd5ed3ec16c8215c233f513a6f4423f165dc60d3d6",
+    "delta_rms_diagnostics_152.csv": "8d9b38dfb1c4863cafe9f5a42b4974a2556851a6f353f2d30510d37e5c655d02"
+  },
+  "code_sha256": "32729ad077bb4b197e3a66f1f2c935821d14cbabe7c0759555446d9ce40eef6d",
+  "note": "Post-hoc feature development informed by previously observed test errors. Only 128 training records used in grouped CV; 24 existing validation records evaluated for the CV-selected model. No test/mild/comparison predictions. Validation is development evidence, not a new independent test. Change features use extra pre-event context: -1.2 to -0.2 s, early +.04 to +.14 s, late +.4 to +1.4 s. The original event-aligned features use -.2 to +1.8 s; context duration differs. Known simulation onset required."
+}

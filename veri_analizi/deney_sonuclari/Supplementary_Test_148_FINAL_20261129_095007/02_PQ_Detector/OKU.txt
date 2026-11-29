@@ -1,0 +1,10 @@
+Existing detector copied and applied without algorithm changes.
+148 retained 10-second voltage records; no new simulations or ML training.
+One nominal cycle integration RMS /half-cycle refresh; fixed nominal time grid.
+No IEC Class A or full standards conformity claim.
+Scenario stored_label is original metadata, NOT a detected disturbance label.
+Transient outputs are waveform-change candidates only; RMS edges can trigger them.
+NearRMSEdge=false does not establish a physical transient.
+Sag/swell start and end are detector RMS timestamps; durations are not exact imposed durations.
+Censoring flags must be retained. No classification accuracy inferred from scenario names.
+Below/above counts count RMS updates where ANY phase crosses a threshold, not samples or duration.

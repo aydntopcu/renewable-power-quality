@@ -1,0 +1,9 @@
+feature_set,fold,n_features,accuracy,macro_f1
+full_84,1,84,1.0,1.0
+full_84,2,84,1.0,1.0
+full_84,3,84,1.0,1.0
+full_84,4,84,0.9375,0.9372549019607843
+without_voltage_rms_min_81,1,81,0.96875,0.9687194525904204
+without_voltage_rms_min_81,2,81,1.0,1.0
+without_voltage_rms_min_81,3,81,1.0,1.0
+without_voltage_rms_min_81,4,81,1.0,1.0

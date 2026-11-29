@@ -1,0 +1,5 @@
+dataset,condition,records,correct,accuracy
+prospective_264,sag_present,88,88,1
+prospective_264,sag_absent,176,164,0.931818181818182
+supplementary_148,sag_present,48,48,1
+supplementary_148,sag_absent,100,94,0.94

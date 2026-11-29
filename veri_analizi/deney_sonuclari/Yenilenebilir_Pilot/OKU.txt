@@ -1,0 +1,55 @@
+YENILENEBILIR NEDEN-VARLIGI PILOTU — 23 Kasim 2026
+
+Bu paket onceki 96 ozellikli sebeke/yuk modelini DEGISTIRMEZ.
+Yeni simulasyon yapilmaz. Mevcut 10 s kayitlarin 84 sinyal ozelligi kullanilir.
+
+Gorevler: wind_present ve irradiance_present. Bunlar uygulanmis degisken
+ruzgar/isinim girdisinin varligidir; sag, flicker veya transient etiketi degildir.
+Iki ayri ikili XGBoost modeli kurulacak. Iki neden birlikte bulunabilir.
+
+Gelistirme: ortusen_olay_testi ailesi 10 eslesmis dortlu grup /40 kayit.
+Her grupta referans, yalniz isinim, yalniz ruzgar ve ikisi birlikte bulunur.
+Orijinal olay.ad bu ailede her kayitta 'bulut' oldugu icin bu alan kullanilmadi.
+Etiketler gercek olay.isinim/olay.ruzgar profillerinde sabit olmayan girdilerden
+cikarildi (degisim >1e-9). Her grubun dort kombinasyonu kontrol edildi.
+Bes katli grup CV: her katta iki grup/8 kayit ic degerlendirme;
+sekiz grup/32 kayit egitim. Ayni grup bolunmez. Seed20261123.
+
+Ayri ruzgar profili degerlendirmesi: 20 referans-hamle cifti/40 kayit.
+Bu kayitlarin hicbiri egitime veya CV'ye girmez. Profil ailesi sonlu sureli
+raised cosine, IEC EOG degildir. Iki sinif dengeli20/20.
+Bu 40 kayitta degisken isinim yoktur; bu nedenle isinim modeli icin anlamsiz
+bir 'harici basari' skoru raporlanmaz. Pozitif isinim ornekli yeni test yoktur.
+
+Ayarlari veri sonuclarina gore secmeden sabit tuttuk:100 agac,depth3,
+learning_rate0.05,hist,n_jobs1,random_state20261116,binary:logistic.
+Iki gorev icin ayni ayarlar kullanilir; tuning/erken durdurma yoktur.
+CV'den sonra modeller40 gelistirme kaydiyla egitilir; yalniz ruzgar modeli
+ayri40 profilde degerlendirilir. Sonuclar iyilestirme icin kullanilirsa bu
+ayri profil degerlendirmesi yeniden bagimsiz test diye sunulamaz.
+
+Bu yalnizca 10 gelistirme gruplu bir PILOT analizdir. Grup sayisi sinirlidir;
+yuksek skor cikmasi genel veya saha basarisini kanitlamaz. Ruzgar profil testi
+ayni simulator/feeder/olcum modeli ve sabit referans calisma noktasini kullanir.
+Girdi profilleri daha once betimsel incelendi; kor/saha testi iddiasi yoktur.
+Model siniflandirmasi fiziksel nedenselligin tek basina kaniti degildir.
+
+13 eski bulut kaydinin10 profili ortusen gruplarda aynen tekrar kullanilmis.
+Bu eski kayitlar veya diger ailesiz tekil ruzgar kayitlari bu egitime eklenmedi.
+shared_dynamic_profiles.csv sabit olmayan ayni profillerin tekrarlarini listeler.
+Sadece tam profil eslesmeleridir; benzer profil veya paylasilan rastgele
+uyarimlari tumuyle dislayan bir bagimsizlik kaniti degildir.
+
+matched_signal_response_summary_80.csv, mevcut84 ozellikten elde edilen
+betimsel RMS araliklarini ve eslesmis referansa gore mutlak farklari tutar.
+Faz RMS'lerinin ortalamasidir, pozitif sira veya standart flicker olcumu degildir.
+
+CALISTIRMA
+ZIP'i yeni bir klasore cikarin. Dosyalari birlikte tutun; CSV'yi Excel'de
+kaydedip degistirmeyin. bitirme_yenilenebilir_pilot.py kendi klasorundeki
+renewable_pilot_80.csv ve protocol.json dosyalarini okur. Model girdisi
+SADECE protocol.json icindeki84 sinyal sutunudur. Kimlik, rol, tohum,
+hedef etiketler veya CV sutunu modele verilmez.
+Yeni sonuc klasoru ve ZIP olusturulur. Onceki sonuclara dokunulmaz.
+Paketin veri, etiket ve grup kontrolleri burada gecti; XGBoost egitimi
+kullanicinin proje Python ortaminda calistirilmalidir.

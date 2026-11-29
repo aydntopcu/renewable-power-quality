@@ -1,0 +1,5 @@
+actual,referans,sebeke,yuk,sebeke_yuk
+referans,22,0,0,0
+sebeke,0,22,0,0
+yuk,0,0,22,0
+sebeke_yuk,0,0,0,22

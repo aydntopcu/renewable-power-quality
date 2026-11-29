@@ -1,0 +1,11 @@
+task,fold,n_fit,n_evaluated,accuracy,macro_f1
+wind_present,1,32,8,0.75,0.75
+wind_present,2,32,8,0.625,0.6190476190476191
+wind_present,3,32,8,0.5,0.4666666666666667
+wind_present,4,32,8,0.625,0.5636363636363637
+wind_present,5,32,8,0.5,0.4666666666666667
+irradiance_present,1,32,8,1.0,1.0
+irradiance_present,2,32,8,1.0,1.0
+irradiance_present,3,32,8,1.0,1.0
+irradiance_present,4,32,8,1.0,1.0
+irradiance_present,5,32,8,0.875,0.873015873015873
