@@ -1,67 +1,228 @@
-# Yenilenebilir Enerji Sistemlerinde Güç Kalitesi Analizi
+# Data-Driven Analysis of the Physical Root Causes of Power Quality Disturbances in Renewable Energy Systems
 
-Zehra Aydan Topçu — Bitirme Projesi
-Danışman — Öğr. Gör. Basri Erdoğan
+**Author:** Zehra Aydan Topçu
 
-Proje, PV ve rüzgâr üretimi içeren bir dağıtım şebekesinde güç kalitesi olaylarını ve fiziksel nedenlerin PCC gerilim ve akım kayıtlarından ayırt edilebilirliğini inceler.
+**Academic Supervisor:** Lect. Basri Erdoğan
 
-## Ana model
+**Institution:** İstanbul Kültür University
 
-[**Anahtarlamalı PV modeli — MATLAB R2024b, Accelerator**](dogrulama_r2024b/grid_pq_master.slx)
+**Department:** Electrical and Electronics Engineering
 
-Bitirme projesinin güncel simülasyon ve deney modeli `dogrulama_r2024b/grid_pq_master.slx` dosyasıdır. Model, danışmanın yedi iyileştirmesini içerir. PV eviricisi `Switching devices`, simülasyon modu `Accelerator` olarak ayarlanmıştır. Rüzgâr kolu ortalama Tip 4 modelidir.
+**Course:** EE0800 - Graduation Project
 
-Accelerator modu önce 2 Kasım çalışma kopyasında denendi, ardından iyileştirilmiş anahtarlamalı modele uygulandı. Ev bilgisayarında aynı rüzgâr hamlesi senaryosunun kayıt dahil süresi Normal modda 64 dk 34 sn, Accelerator tekrarında 26 dk 28 sn oldu. Okul bilgisayarındaki dört pilot deney de bu anahtarlamalı modelle tamamlandı.
+**Academic Year:** 2026-2027
 
-### R2024b ile kısa doğrulama
+## Project Overview
 
-MATLAB R2024b, Simulink, Simscape, Simscape Electrical (Specialized Power Systems) ve Stateflow gerekir.
+This research investigates the identification of the physical root causes of power quality disturbances in renewable-energy-integrated distribution networks using electrical system modelling, signal processing and machine learning.
 
-Yeni bir MATLAB oturumu açın. Current Folder olarak `dogrulama_r2024b` klasörünü seçin ve şu komutları çalıştırın:
+The study distinguishes between observable power quality disturbance types and their underlying physical causes. Three-phase voltage and current measurements at the point of common coupling (PCC) are used to investigate whether disturbances originating from renewable generation, load variations and upstream grid conditions can be differentiated.
 
-```matlab
-load_system(fullfile(pwd, 'grid_pq_master.slx'));
-olay = struct('ad', 'kisa_kontrol', 'sure_s', 0.3);
-ayar = struct('oturma_s', 0.2, 'olcer', true, ...
-    'kayitlar', {{'V_sag', 'pq_IPCC'}});
-sonuc = pq_ornek_kos_accel(olay, ayar);
-save('kisa_kontrol.mat', 'sonuc', '-v7.3');
-```
+## Research Objectives
 
-Beklenen çıktı, PCC'nin üç faz gerilimi ve net akımı için 12,8 kHz'de faz başına 3.840 örnektir. Bu kısa koşu modelin açıldığını, simülasyonun çalıştığını ve ölçüm kayıtlarının yazıldığını kontrol eder.
+- Develop a physically representative renewable-energy-integrated distribution network.
+- Investigate electrical behaviour associated with different disturbance mechanisms.
+- Detect voltage sags, swells and transient candidates.
+- Extract time-domain, frequency-domain and wavelet-based features.
+- Evaluate machine learning models against interpretable electrical baselines.
+- Investigate classification robustness, generalisation and feature importance.
+- Assess selected methods using externally recorded electrical measurements.
 
-## Arşiv
+## System Architecture
 
-### 2 Kasım 2026 teslimi
+The implemented MATLAB/Simulink model incorporates:
 
-[`grid_pq_master.slx`](arsiv/2026-11-02/grid_pq_master.slx), danışmana gönderilen 2 Kasım sürümüdür. Ortalama ve anahtarlamalı PV seçeneklerini içerir. Bu teslimde DC bara referansı 870 V, aktif akım referansı sınırı 170 A'dır. Güncel çalışma modelinde sınır 200 A olarak uygulanmıştır.
+- A 25 kV upstream grid.
+- A 500 kVA, 25 kV/400 V distribution transformer.
+- A 300 m low-voltage underground feeder.
+- An approximately 83 kWp photovoltaic generation system.
+- A switching-device PV inverter operating at 10 kHz.
+- An LCL output filter.
+- A Type 4 wind generation system.
+- DC-link voltage regulation and current control.
+- Voltage-dependent reactive power control.
+- Three-phase PCC voltage and current measurements.
 
-- [Model kullanım kılavuzu](arsiv/2026-11-02/Model_Kullanim_Kilavuzu.txt)
-- [Model geliştirme ve deney sonuçları](arsiv/2026-11-02/Model_Gelistirme_ve_Deney_Sonuclari.md)
-- [Parametre kaynakları](arsiv/2026-11-02/PARAMETRE_KAYNAKLARI.csv)
-- [Doğrulama kayıtları](arsiv/2026-11-02/kanitlar/)
-- [Dosya özetleri](arsiv/2026-11-02/SHA256SUMS.txt)
+The principal production model uses a switching-device representation for the PV inverter and an averaged representation for the wind generation converter.
 
-### 2 Kasım deneylerini yeniden çalıştırma
+## Research Methodology
 
-Yeni bir MATLAB oturumunda Current Folder olarak `arsiv/2026-11-02` klasörünü seçin:
+1. Physical system modelling and electrical validation.
+2. Environmental and electrical scenario generation.
+3. Acquisition of three-phase voltage and current recordings.
+4. Electrical disturbance detection.
+5. RMS, FFT and Haar discrete wavelet transform feature extraction.
+6. XGBoost classification and baseline comparisons.
+7. Feature importance and SHAP-based interpretation.
+8. Independent evaluation, robustness analysis and external-data comparisons.
 
-```matlab
-addpath(pwd,'-begin');
-pq_durum = pq_tek_model('kontrol');
-```
+## Dataset and Experimental Design
 
-Kontrol komutu simülasyon başlatmaz. İsteğe bağlı 0,1 s başlangıç ve 2,3 s ışınım deneyleri:
+The principal simulation collection comprises 1,139 records across five production batches.
 
-```matlab
-pq_kisa_ort = pq_tek_model('kisa','ortalama');
-pq_kisa_pwm = pq_tek_model('kisa','anahtarlamali');
-pq_ort = pq_tek_model('isinim','ortalama');
-pq_pwm = pq_tek_model('isinim','anahtarlamali');
-```
+The standard recording configuration uses:
 
-Deney ve mod seçimi işlemleri model seçeneğini kaydedebilir. Sonuçlar `sonuclar` klasörüne yazılır. Ham kayıttan analiz yapan betikler ilgili sonuç dosyalarını ayrıca gerektirir.
+| Parameter | Configuration |
+|---|---|
+| Sampling frequency | 12.8 kHz |
+| Retained recording duration | 10 seconds |
+| Initialisation interval | 5 seconds |
+| Measurement channels | 6 |
+| Samples per channel | 128,000 |
+| Initial feature representation | 84 features |
+| Extended feature representation | 96 features |
 
-### Önceki model dosyaları
+The extended feature representation incorporates 12 event-related change features.
 
-[Önceki model ve çalıştırma betikleri](arsiv/onceki_surum/) aynı klasörde bulunur. Bu sürümü çalıştırmak için MATLAB Current Folder olarak arşiv klasörünü seçin.
+The prospective and supplementary evaluations contain 264 and 148 records, respectively. Both evaluations use the same archived frozen XGBoost classifier.
+
+Separate controlled experiments investigate disturbance detection, amplitude normalisation, switching-related behaviour and classification sensitivity.
+
+## Selected Results
+
+| Evaluation | Result |
+|---|---:|
+| Frozen XGBoost - prospective evaluation | 95.45% |
+| Frozen XGBoost - supplementary evaluation | 95.95% |
+| Combined frozen evaluation, 412 records | 95.63% |
+| Electrical baseline, 412 records | 95.87% |
+| Amplitude-based baseline, 412 records | 58.25% |
+| LCL switching-frequency current attenuation | Approximately 88.88% |
+| Controlled voltage sag detection accuracy | 98.71% |
+| Controlled voltage swell detection accuracy | 98.71% |
+
+These results correspond to specific experimental configurations and should not be interpreted as universal field classification performance.
+
+## Electrical Waveforms and Validation
+
+The electrical investigations include:
+
+- Cloud-induced irradiance transitions.
+- Extreme wind gusts and turbulent wind profiles.
+- Upstream voltage sags.
+- Load switching.
+- PWM frequency transitions.
+- Capacitor energisation.
+- Harmonic spectra and LCL filter performance.
+- DC-link voltage and current-limit behaviour.
+- Numerical time-step sensitivity.
+
+Representative electrical waveforms and report figures are available in [figures/final_report](figures/final_report/).
+
+## Experimental Evidence
+
+| Research task | Evidence |
+|---|---|
+| Task 1 | Physical modelling and dataset provenance |
+| Task 2 | LCL filtering, harmonics and electrical validation |
+| Task 3 | Sag, swell and transient detection |
+| Task 4 | Feature extraction, classification and interpretation |
+| Task 5 | Robustness and generalisation experiments |
+| Task 6 | External recorded-data comparisons |
+
+The experimental evidence is organised under [results](results/) and the historical analysis directories.
+
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| model/ | Principal model and archived prospective model |
+| matlab/ | MATLAB simulation and signal-processing implementations |
+| python/ | Machine learning and evaluation implementations |
+| results/ | Experimental results and validation evidence |
+| figures/ | Report figures and electrical waveforms |
+| veri_analizi/ | Earlier analysis implementations and results |
+| dogrulama_r2024b/ | Earlier switching-model validation package |
+| arsiv/ | Historical model versions and documentation |
+
+Historical directories retain their original naming conventions to preserve the development history.
+
+## Model Versions
+
+### Principal production model
+
+[Download the principal Simulink model](model/grid_pq_master.slx)
+
+SHA-256:
+
+````text
+d1943df7c46d39e73a88bf9fd92f25848b93890a5254e51695cd12e2e49bb3cb
+````
+
+### Archived prospective model
+
+[Download the archived prospective model](model/archived_prospective_264/grid_pq_master.slx)
+
+SHA-256:
+
+````text
+99bb2b5f64148e2c751a065b471c9fc31cb8e89e4888690d9650c825d758688d
+````
+
+The two model snapshots are retained separately to preserve experimental provenance.
+
+## Software Requirements
+
+### MATLAB
+
+- MATLAB R2024b
+- Simulink
+- Simscape
+- Simscape Electrical, including Specialized Power Systems
+- Stateflow
+
+### Python
+
+- NumPy
+- pandas
+- SciPy
+- scikit-learn
+- XGBoost
+- Matplotlib
+- h5py
+
+Install the listed dependencies using:
+
+````bash
+pip install -r requirements.txt
+````
+
+Exact historical Python package versions are not specified.
+
+## Reproducibility
+
+The repository provides model snapshots, analysis implementations, selected feature datasets, experimental metrics and supporting validation evidence.
+
+Some archived scripts retain experiment-specific directory structures and require local input paths to be configured before execution.
+
+Complete raw simulation recordings and externally sourced datasets are not intended for distribution as part of this repository.
+
+Model snapshots and frozen classifiers are retained to support experimental traceability.
+
+The archived implementations are not presented as a single-command reproduction pipeline.
+
+## Research Limitations
+
+- The principal machine learning experiments are based on simulation-generated data.
+- External-data evaluations provide selected cross-domain comparisons rather than comprehensive field validation.
+- Classification performance depends on operating conditions, measurement characteristics and disturbance severity.
+- Controlled mathematical disturbance experiments do not fully represent physical switching phenomena.
+- SHAP values describe model behaviour and do not independently establish physical causality.
+- The proposed CNN comparison was not completed within the present study.
+- Generalisation across arbitrary renewable-energy systems remains an open research question.
+
+## Acknowledgements and Contributions
+
+The author gratefully acknowledges the academic supervision and technical contributions of Lect. Basri Erdoğan, particularly his contributions to the refinement of the Simulink model and the electrical system validation process.
+
+The repository preserves the model development history and distinguishes the principal experimental snapshots from earlier versions.
+
+## Citation
+
+Topçu, Z. A. (2026). *Data-Driven Analysis of the Physical Root Causes of Power Quality Disturbances in Renewable Energy Systems*. Graduation Project, Department of Electrical and Electronics Engineering, İstanbul Kültür University.
+
+## Repository Status
+
+Graduation project research archive, December 2026.
+
+The repository is provided for academic documentation and research reference. Third-party datasets and software components remain subject to their respective terms and conditions.

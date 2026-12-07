@@ -1,0 +1,13 @@
+{
+  "initial_class_index_mapping": {
+    "0": "sebeke_cukuru",
+    "1": "yuk_adimi",
+    "2": "ruzgar_turbulansi"
+  },
+  "mapping_source": "Decoded from saved original prediction labels; checked consistently on both saved partitions. No label/predictor fitting.",
+  "initial_model_sha256": "39bd674443a42d8a05ea41ca571945e49748aeaf99df70196e800abe0cdf6f2e",
+  "initial_XGBoost_refitted": false,
+  "baseline_training": "126 original training runs; fixed depth 2, leaf size 4, absolute RMS median/std features only.",
+  "binary_rule": "sag_count > 0 -> upstream voltage reduction; otherwise P/Q load. No fitted threshold. Only valid for this two-scenario comparison.",
+  "caution": "Post-hoc comparisons. Good baseline performance does not prove universal cause identification. Sag detector labels are not independent field ground truth."
+}

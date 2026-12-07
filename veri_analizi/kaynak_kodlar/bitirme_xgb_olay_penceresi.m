@@ -1,6 +1,6 @@
 %% Bitirme projesi - PCC kosularindan XGBoost ozellik tablosu
-veriKlasoru = 'C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek';
-ciktiKlasoru = 'C:\Users\ayzet\Desktop\Bitirme_XGBoost';
+veriKlasoru = 'C:\Users\USER\Desktop\Bitirme_Veri_Yedek';
+ciktiKlasoru = 'C:\Users\USER\Desktop\Bitirme_XGBoost';
 
 siniflar = ["sebeke_cukuru"; "yuk_adimi"];
 sinifAdetleri = [60; 60];

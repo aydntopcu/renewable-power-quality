@@ -15,7 +15,7 @@ function pq_ek_test_32saat
 %
 % Start: pq_ek_test_32saat
 
-okul = 'C:\Users\admin\Desktop\Aydan Topçu Bitirme Projesi MATLAB';
+okul = 'C:\Users\USER\Desktop\Aydan Topçu Bitirme Projesi MATLAB';
 assert(isfolder(okul), 'Proje klasoru bulunamadi: %s', okul);
 cd(okul);
 addpath(okul, '-begin');

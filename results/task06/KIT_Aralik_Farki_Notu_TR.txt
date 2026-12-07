@@ -1,0 +1,7 @@
+Önceki KIT özeti: 123076 PV-ON ve 143055 PV-OFF pencere; medyan THDS 3.389022 ve 3.300907.
+Yeni kaynak yeniden hesabı: 117033 PV-ON ve 137405 PV-OFF pencere; medyan THDS 3.391164 ve 3.301016.
+Yeni incelemede her inverter için 100 W eşiği, ON başlangıcında 10 s/sonunda 2 s;
+OFF başlangıcında 2 s/sonunda 10 s tampon önceden tanımlandı.
+Yeni hesap, farklı pencere seçimi nedeniyle eski özetin birebir tekrarı değildir.
+İkisini aynı deneyin aynı örnek sayısı gibi birleştirmeyin. Kaynak dosyanın THDS/TIHDS
+oranları ayrıca doğrudan yeniden hesaplandı ve sayısal hassasiyet düzeyinde eşleşti.

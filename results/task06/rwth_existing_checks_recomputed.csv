@@ -1,0 +1,3 @@
+experiment,snapshots,reference_predictions,load_predictions,grid_predictions,all_saved_predictions_reproduced
+RWTH_External_Check,20,0,10,10,True
+RWTH_Reference_Check,21,0,0,21,True

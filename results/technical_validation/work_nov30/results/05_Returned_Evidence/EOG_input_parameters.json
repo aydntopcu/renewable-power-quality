@@ -1,0 +1,15 @@
+{
+  "D_m": 12.0,
+  "H_s": 5.097936157587476,
+  "IEC": "IEC 61400-1:2019, 6.3.3.3",
+  "Iref": 0.16,
+  "T_s": 10.5,
+  "Uhub_ms": 11.0,
+  "Vgust_ms": 6.82528,
+  "Vref_ms": 37.5,
+  "sinifVarsayimi": "III-A",
+  "t0_s": 1.0,
+  "zhub_m": 24.0,
+  "waveform_reconstruction_max_error_ms": 5.329070518200751e-15,
+  "geometry_status": "D=12 m and hub=24 m are recorded model assumptions, not independently verified turbine geometry."
+}

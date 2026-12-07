@@ -1,9 +1,9 @@
 function bitirme_264_figures
 % Read-only visualization of completed prospective evaluation (R2024b).
-base='C:\Users\ayzet\Desktop\Bitirme_XGBoost';
+base='C:\Users\USER\Desktop\Bitirme_XGBoost';
 a=fullfile(base,'tp261af2c7_d788_4dd2_bc62_a85142d9f1ec','prospective_results_20261129_103811_887936');
 b=fullfile(base,'tp665b4faf_98e7_4b3f_819d_cc49a5a20eed');
-raw='C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\yeni_test_264_20261124';
+raw='C:\Users\USER\Desktop\Bitirme_Veri_Yedek\yeni_test_264_20261124';
 P=readtable(fullfile(a,'predictions.csv'),'TextType','string');
 M=readtable(fullfile(a,'metrics.csv'),'TextType','string');
 D=readtable(fullfile(b,'detector_record_summary_264.csv'),'TextType','string');

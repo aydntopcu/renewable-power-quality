@@ -1,0 +1,18 @@
+{
+  "test": "Capacitor energisation in a separate copy of the switched full grid",
+  "capacitor_reactive_power_var": 10000.0,
+  "capacitance_per_phase_F": 0.00019894367886486914,
+  "switch_time_s": 5.005,
+  "detected_start_s": 5.0050390625,
+  "start_offset_ms": 0.03906249999996447,
+  "measured_samples": 4480,
+  "measured_fs_Hz": 12800,
+  "raw_fs_Hz": 2560000.0,
+  "candidate_count": 1,
+  "matched_events": 1,
+  "unmatched_candidates": 0,
+  "detector_sha256": "9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b",
+  "physical_model_sha256": "6afdeb2695305c01d9156310e8930c76ad2cd2c2dbb6304f01487ffb7d68590a",
+  "scope": "One known-time simulated physical switching event. Not broad transient accuracy, field validation, or a transient training dataset.",
+  "detector_matches_frozen": true
+}

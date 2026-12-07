@@ -1,0 +1,9 @@
+separation_s,expected_events,candidate_count,first_event_matched,second_event_matched
+0.005,2,2,1,0
+0.01,2,2,1,0
+0.015,2,2,1,0
+0.02,2,2,1,0
+0.025,2,2,1,1
+0.03,2,2,1,1
+0.04,2,2,1,1
+0.05,2,2,1,1

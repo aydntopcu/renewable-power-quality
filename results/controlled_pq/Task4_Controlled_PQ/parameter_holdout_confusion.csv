@@ -1,0 +1,6 @@
+,normal,sag,swell,harmonic,transient
+normal,4,0,0,15,81
+sag,0,7,0,15,78
+swell,0,0,2,16,82
+harmonic,0,0,0,39,61
+transient,2,0,0,15,83

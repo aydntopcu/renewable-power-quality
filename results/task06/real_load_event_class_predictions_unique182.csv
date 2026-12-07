@@ -1,0 +1,7 @@
+EventClass,referans,sebeke,yuk,sebeke_yuk
+Active_OFF,0,0,39,0
+Active_ON,0,39,0,0
+Capacitive_OFF,0,3,13,14
+Capacitive_ON,0,13,17,0
+Inductive_OFF,0,0,22,0
+Inductive_ON,0,22,0,0

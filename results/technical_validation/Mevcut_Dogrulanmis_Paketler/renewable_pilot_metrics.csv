@@ -1,0 +1,4 @@
+task,evaluation,n_records,n_groups,accuracy,macro_f1,positive_f1
+wind_present,grouped_cv_oof,40,10,0.6,0.595959595959596,0.6363636363636364
+wind_present,held_out_raised_cosine_profile,40,20,0.925,0.9245757385292269,0.918918918918919
+irradiance_present,grouped_cv_oof,40,10,0.975,0.9749843652282677,0.9743589743589743

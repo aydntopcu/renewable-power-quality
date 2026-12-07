@@ -1,0 +1,42 @@
+# MATLAB generated files
+slprj/
+*.slxc
+*.asv
+*.mex*
+*.autosave
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# Raw recordings and local archives
+*.mat
+*.zip
+*.7z
+*.rar
+# Private local inventories
+/results/provenance/
+/results/technical_validation/KALAN_TEK_ADIM/canonical_record_paths.csv
+/results/technical_validation/KALAN_TEK_ADIM/evidence_file_paths.csv
+# Local configuration
+.env
+.env.*
+*.pem
+*.key
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+# Local publication audits
+GitHub_Final_Audit.txt
+GitHub_Publication_Check.txt
+**/all_files.csv
+**/mat_inventory.csv
+**/root_status.csv
+**/canonical_record_paths.csv
+**/evidence_file_paths.csv
+**/supervisor_package_component_inventory.csv
+**/evidence_copy_status.csv

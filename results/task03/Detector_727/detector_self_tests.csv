@@ -1,0 +1,5 @@
+Case,ExpectedSag,DetectedSag,ExpectedSwell,DetectedSwell,ExpectedTransient,DetectedTransient,SagOrTransientStartError_s,SagEndError_s,SwellStartError_s,SwellEndError_s,TimingTolerance_s,Passed
+Normal,0,0,0,0,0,0,NaN,NaN,NaN,NaN,0.03,1
+Staggered sag + swell (RMS channel),1,1,1,1,0,0,0.01,0.02,0.0099999999999999,0.0199999999999998,0.03,1
+Hysteresis bridge (RMS channel),1,1,0,0,0,0,0.02,0.01,NaN,NaN,0.03,1
+Two labelled oscillations (transient channel),0,0,0,0,2,2,4.99999999999945e-05,NaN,NaN,NaN,0.001,1

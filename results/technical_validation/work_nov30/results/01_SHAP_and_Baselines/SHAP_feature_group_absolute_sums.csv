@@ -1,0 +1,113 @@
+partition,output_class,feature_group,mean_abs_SHAP
+old_held_out_mild_groups_postdevelopment,referans,Early/late RMS changes (12),0.0
+old_held_out_mild_groups_postdevelopment,referans,FFT harmonic descriptors (24),0.0
+old_held_out_mild_groups_postdevelopment,referans,Haar detail energies (36),0.0
+old_held_out_mild_groups_postdevelopment,referans,RMS statistics (24),2.388305187225342
+old_held_out_mild_groups_postdevelopment,sebeke,Early/late RMS changes (12),2.350969945313409
+old_held_out_mild_groups_postdevelopment,sebeke,FFT harmonic descriptors (24),0.019327889662235975
+old_held_out_mild_groups_postdevelopment,sebeke,Haar detail energies (36),0.02582500164862722
+old_held_out_mild_groups_postdevelopment,sebeke,RMS statistics (24),0.003866732819005847
+old_held_out_mild_groups_postdevelopment,sebeke_yuk,Early/late RMS changes (12),2.196191478986293
+old_held_out_mild_groups_postdevelopment,sebeke_yuk,FFT harmonic descriptors (24),0.021861549466848373
+old_held_out_mild_groups_postdevelopment,sebeke_yuk,Haar detail energies (36),0.03966941451653838
+old_held_out_mild_groups_postdevelopment,sebeke_yuk,RMS statistics (24),0.2831644145771861
+old_held_out_mild_groups_postdevelopment,yuk,Early/late RMS changes (12),2.43770432472229
+old_held_out_mild_groups_postdevelopment,yuk,FFT harmonic descriptors (24),0.0
+old_held_out_mild_groups_postdevelopment,yuk,Haar detail energies (36),0.0
+old_held_out_mild_groups_postdevelopment,yuk,RMS statistics (24),0.0
+old_separate_operating_point_comparison_postdevelopment,referans,Early/late RMS changes (12),0.0
+old_separate_operating_point_comparison_postdevelopment,referans,FFT harmonic descriptors (24),0.0
+old_separate_operating_point_comparison_postdevelopment,referans,Haar detail energies (36),0.0
+old_separate_operating_point_comparison_postdevelopment,referans,RMS statistics (24),2.3883047103881836
+old_separate_operating_point_comparison_postdevelopment,sebeke,Early/late RMS changes (12),2.368097265250981
+old_separate_operating_point_comparison_postdevelopment,sebeke,FFT harmonic descriptors (24),0.0195982763543725
+old_separate_operating_point_comparison_postdevelopment,sebeke,Haar detail energies (36),0.028367283171974123
+old_separate_operating_point_comparison_postdevelopment,sebeke,RMS statistics (24),0.004042110405862331
+old_separate_operating_point_comparison_postdevelopment,sebeke_yuk,Early/late RMS changes (12),2.4925303161144257
+old_separate_operating_point_comparison_postdevelopment,sebeke_yuk,FFT harmonic descriptors (24),0.018448244780302048
+old_separate_operating_point_comparison_postdevelopment,sebeke_yuk,Haar detail energies (36),0.031302432995289564
+old_separate_operating_point_comparison_postdevelopment,sebeke_yuk,RMS statistics (24),0.22047970164567232
+old_separate_operating_point_comparison_postdevelopment,yuk,Early/late RMS changes (12),2.3969719409942627
+old_separate_operating_point_comparison_postdevelopment,yuk,FFT harmonic descriptors (24),0.0
+old_separate_operating_point_comparison_postdevelopment,yuk,Haar detail energies (36),0.0
+old_separate_operating_point_comparison_postdevelopment,yuk,RMS statistics (24),0.0
+old_test_postdevelopment,referans,Early/late RMS changes (12),0.0
+old_test_postdevelopment,referans,FFT harmonic descriptors (24),0.0
+old_test_postdevelopment,referans,Haar detail energies (36),0.0
+old_test_postdevelopment,referans,RMS statistics (24),2.38830304145813
+old_test_postdevelopment,sebeke,Early/late RMS changes (12),2.350892414804548
+old_test_postdevelopment,sebeke,FFT harmonic descriptors (24),0.0196923459880054
+old_test_postdevelopment,sebeke,Haar detail energies (36),0.04357393831014633
+old_test_postdevelopment,sebeke,RMS statistics (24),0.007623637095093727
+old_test_postdevelopment,sebeke_yuk,Early/late RMS changes (12),2.529189950786531
+old_test_postdevelopment,sebeke_yuk,FFT harmonic descriptors (24),0.01641642488539219
+old_test_postdevelopment,sebeke_yuk,Haar detail energies (36),0.03631272306665778
+old_test_postdevelopment,sebeke_yuk,RMS statistics (24),0.1969044767320156
+old_test_postdevelopment,yuk,Early/late RMS changes (12),2.3969719409942627
+old_test_postdevelopment,yuk,FFT harmonic descriptors (24),0.0
+old_test_postdevelopment,yuk,Haar detail energies (36),0.0
+old_test_postdevelopment,yuk,RMS statistics (24),0.0
+prospective_264,referans,Early/late RMS changes (12),0.0
+prospective_264,referans,FFT harmonic descriptors (24),0.0
+prospective_264,referans,Haar detail energies (36),0.0
+prospective_264,referans,RMS statistics (24),2.3882999420166016
+prospective_264,sebeke,Early/late RMS changes (12),2.3525525322183967
+prospective_264,sebeke,FFT harmonic descriptors (24),0.02063280949369073
+prospective_264,sebeke,Haar detail energies (36),0.027625498827546835
+prospective_264,sebeke,RMS statistics (24),0.004487958271056414
+prospective_264,sebeke_yuk,Early/late RMS changes (12),2.3977585532702506
+prospective_264,sebeke_yuk,FFT harmonic descriptors (24),0.018532898277044296
+prospective_264,sebeke_yuk,Haar detail energies (36),0.027410130482167006
+prospective_264,sebeke_yuk,RMS statistics (24),0.22488870285451412
+prospective_264,yuk,Early/late RMS changes (12),2.4214136600494385
+prospective_264,yuk,FFT harmonic descriptors (24),0.0
+prospective_264,yuk,Haar detail energies (36),0.0
+prospective_264,yuk,RMS statistics (24),0.0
+supplementary_148,referans,Early/late RMS changes (12),0.0
+supplementary_148,referans,FFT harmonic descriptors (24),0.0
+supplementary_148,referans,Haar detail energies (36),0.0
+supplementary_148,referans,RMS statistics (24),2.388303756713867
+supplementary_148,sebeke,Early/late RMS changes (12),2.3543206164613366
+supplementary_148,sebeke,FFT harmonic descriptors (24),0.02012349758297205
+supplementary_148,sebeke,Haar detail energies (36),0.03553527407348156
+supplementary_148,sebeke,RMS statistics (24),0.005449141375720501
+supplementary_148,sebeke_yuk,Early/late RMS changes (12),2.3872505305334926
+supplementary_148,sebeke_yuk,FFT harmonic descriptors (24),0.01887955702841282
+supplementary_148,sebeke_yuk,Haar detail energies (36),0.03101897006854415
+supplementary_148,sebeke_yuk,RMS statistics (24),0.22983401454985142
+supplementary_148,yuk,Early/late RMS changes (12),2.4211907386779785
+supplementary_148,yuk,FFT harmonic descriptors (24),0.0
+supplementary_148,yuk,Haar detail energies (36),0.0
+supplementary_148,yuk,RMS statistics (24),0.0
+training_descriptive,referans,Early/late RMS changes (12),0.0
+training_descriptive,referans,FFT harmonic descriptors (24),0.0
+training_descriptive,referans,Haar detail energies (36),0.0
+training_descriptive,referans,RMS statistics (24),2.3883047103881836
+training_descriptive,sebeke,Early/late RMS changes (12),2.3604173893108964
+training_descriptive,sebeke,FFT harmonic descriptors (24),0.02391635812819004
+training_descriptive,sebeke,Haar detail energies (36),0.026885818922892213
+training_descriptive,sebeke,RMS statistics (24),0.006327658426016569
+training_descriptive,sebeke_yuk,Early/late RMS changes (12),2.5010672812350094
+training_descriptive,sebeke_yuk,FFT harmonic descriptors (24),0.01608658768236637
+training_descriptive,sebeke_yuk,Haar detail energies (36),0.023368023335933685
+training_descriptive,sebeke_yuk,RMS statistics (24),0.19609622657299042
+training_descriptive,yuk,Early/late RMS changes (12),2.3969712257385254
+training_descriptive,yuk,FFT harmonic descriptors (24),0.0
+training_descriptive,yuk,Haar detail energies (36),0.0
+training_descriptive,yuk,RMS statistics (24),0.0
+validation_postdevelopment,referans,Early/late RMS changes (12),0.0
+validation_postdevelopment,referans,FFT harmonic descriptors (24),0.0
+validation_postdevelopment,referans,Haar detail energies (36),0.0
+validation_postdevelopment,referans,RMS statistics (24),2.38830304145813
+validation_postdevelopment,sebeke,Early/late RMS changes (12),2.35989186540246
+validation_postdevelopment,sebeke,FFT harmonic descriptors (24),0.026308015454560518
+validation_postdevelopment,sebeke,Haar detail energies (36),0.030922628298867494
+validation_postdevelopment,sebeke,RMS statistics (24),0.008133399300277233
+validation_postdevelopment,sebeke_yuk,Early/late RMS changes (12),2.490314170718193
+validation_postdevelopment,sebeke_yuk,FFT harmonic descriptors (24),0.015323190949857235
+validation_postdevelopment,sebeke_yuk,Haar detail energies (36),0.017500458750873804
+validation_postdevelopment,sebeke_yuk,RMS statistics (24),0.19668633956462145
+validation_postdevelopment,yuk,Early/late RMS changes (12),2.3969719409942627
+validation_postdevelopment,yuk,FFT harmonic descriptors (24),0.0
+validation_postdevelopment,yuk,Haar detail energies (36),0.0
+validation_postdevelopment,yuk,RMS statistics (24),0.0

@@ -36,7 +36,7 @@ Physical plots do not prove model decision mechanisms.
 Real waveform validation remains a separate task.
 
 RAW DATA
-C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\yeni_test_264_20261124
+C:\Users\USER\Desktop\Bitirme_Veri_Yedek\yeni_test_264_20261124
 Raw MAT files are retained separately.
 Raw inventory contains paths and file sizes.
 

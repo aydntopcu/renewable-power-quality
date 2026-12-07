@@ -1,0 +1,39 @@
+# Validation against recorded electrical data - technical draft
+
+## Purpose and separation from model development
+Recorded data were used to challenge the simulation-based conclusions, not to train the frozen four-condition classifier. That classifier retained the original SHA-256 listed in audit_summary.json. No Simulink runs were required for this audit. Independent recomputation of stored outputs is distinguished from independent physical ground truth. These studies validate selected measurements, numerical operations and transfer limits; they do not establish universal physical-cause identification.
+
+## Measured irradiance and recorded electrical waveforms
+The Oahu archive supplies measured environmental inputs. The resulting simulated voltages and currents remain synthetic. This is different from the electrical validation below. The official OEDI citation export lists Sengupta and Andreas (2014); the particular input windows retain their 2010 acquisition dates [R1].
+
+OscGrid supplies recorded substation oscillograms [R2]. For the selected 1.6 kHz set, 39 record-bus cases arise from 27 source COMTRADE recordings. The three voltage channels were independently reconstructed from the full DAT files using the CFG calibration coefficients. Their saved detector counts and minimum voltages were reproduced. With the previously declared, conditional 100 V line-to-line interpretation, the below-0.9 pu channel returns 37 events; 17 are censored by record boundaries. One event contains voltage below 0.1 pu and must not be described as a pure IEEE sag. The 20 complete events have durations 40-1010 ms, with a 90 ms median. The 37 full-record events are not interchangeable with the 35 events in the earlier cropped-CSV comparison. Censored durations and candidate-selected records cannot be used to estimate unrestricted field incidence or detector recall. The voltage-base interpretation remains conditional; expert voltage-drop annotations are not identical to threshold-defined sag labels.
+
+Two additional native 12.8 kHz OscGrid recordings provide six buses each. Their MATLAB RMS event counts and residual-candidate onsets were reproduced numerically. These are 12 record-bus cases, not 12 independent source recordings. A waveform-change candidate is not by itself an identified physical transient.
+
+## External load-switching transfer
+A separate dataset contains 182 labelled switching events from 11 recordings of a 380 V synchronous-generator-fed laboratory system [R3]. Its measured voltages are line-to-line and the system has no distributed neutral. This topology differs from the renewable feeder model. The existing feature extraction used a phase-equivalent voltage representation and examined six possible current phase mappings. All 1092 saved feature-to-prediction rows were reproduced with the unchanged classifier; all six mappings agree for each event. They therefore represent 182 events, not 1092 independent observations.
+
+Only 91/182 events received the exact load label; 105/182 received a prediction containing a load component. Active-load and inductive-load ON events were classified as grid events, whereas their OFF events were classified as load events. Capacitive cases produced mixed predictions. These are descriptive output rates under a coarse load-cause mapping, not a validated four-class field accuracy. ON/OFF direction, isolated-generator behaviour, line-to-line measurement representation, very different current levels and near-zero pre-event current all restrict transfer. In the simulated export operating condition, increasing local load can reduce net PCC current; this sign relation need not hold in the laboratory system. The observation supports a bounded generalisation conclusion, rather than a claim of successful universal transfer.
+
+The fixed residual detector produced nearby candidates for all 182 labelled switches, but the 11 recordings contain 16010 candidates in total, of which 15307 lie outside the declared event matching windows. Without exhaustive transient annotations these cannot all be called false positives. Nevertheless, the high unmatched activity prevents reporting 100% transient accuracy from event coverage alone.
+
+## GESL and hybrid transient controls
+Five existing 60 Hz GESL cases, IDs 45, 81, 99, 137 and 138, were evaluated at their saved native and resampled rates [R4]. Candidate counts and onset times were reproduced in all ten cases. Normalisation uses a common first-cycle RMS reference, not verified rated voltage; reported voltage deviations are consequently relative. The resampled 137 and 138 cases have actual rates approximately 12.780 and 12.778 kHz and should not be labelled exactly 12.8 kHz. Natural event tags do not provide exhaustive candidate-level truth.
+
+A separate 360-trial experiment adds known impulses to recorded backgrounds. At 0.025, 0.05, 0.1, 0.2 and 0.4 peak-pu amplitudes, the respective matched counts are 0/72, 33/72, 72/72, 72/72 and 72/72. This is hybrid controlled validation with known injections; it is not a set of 360 naturally recorded transients. Its threshold sensitivity must remain visible.
+
+## Recorded PV distortion and high-frequency emissions
+For the KIT source [R5], the published grouped-spectrum MAT file was verified against the official MD5. Its stored harmonic and interharmonic distortion ratios were reconstructed to numerical precision. A declared reanalysis uses a 100 W threshold for each inverter, ON buffers of 10 s/2 s and OFF buffers of 2 s/10 s. It retains 117033 ON and 137405 OFF windows. Median THDS is 3.391% ON versus 3.301% OFF; median TIHDS is 0.128% versus 0.147%. These results are subgroup-based and obtained in a different installation, so they are not numerically identical metrics to the simulation's single-bin orders 2-50 THD. They show why the approximately 2.3% simulated PCC voltage THD cannot be attributed solely to inverter switching, particularly with imposed background harmonics. Hundreds of thousands of correlated windows are not independent physical trials. The earlier saved summary used different interval selection and is retained separately, rather than silently overwritten.
+
+The SupraEMI waveform source [R6] was also verified by MD5. Direct reanalysis of its 2 s recording at 1 MHz gives an 18-22 kHz-band peak at 19.955 kHz and a 35-90 kHz-band peak at 67.910 kHz. These are consistent with the source's stated PV-switching and PLC content. This is a high-frequency measurement reality check, not validation of this model's exact 10 kHz carrier or LCL attenuation. It reinforces the distinction between raw electrical-step analysis and the 12.8 kHz dataset's 6.4 kHz Nyquist limit.
+
+## Validation boundary
+The results provide recorded electrical comparisons and explicit examples of transfer failure without fitting the frozen model to real measurements. They do not certify IEEE/IEC compliance, establish complete field root-cause coverage, or supply missing harmonic/transient type classifiers. IEEE DataPort was excluded from this audit. The final report should integrate these results with the model-validation figures and retain the stated source, timing, calibration, annotation and operating-domain limits.
+
+## Sources
+[R1] Oahu archive / official citation export: https://data.openei.org/submissions/8121 ; https://doi.org/10.7799/1052451
+[R2] OscGrid paper: https://doi.org/10.1038/s41597-026-06587-8 ; code: https://github.com/AIRI-Institute/oscgrid
+[R3] Laboratory switching dataset: https://doi.org/10.5281/zenodo.21805833
+[R4] ORNL GESL: https://www.ornl.gov/publication/grid-event-signature-library-open-access-repository-power-system-measurement-signatures
+[R5] KIT PV dataset: https://doi.org/10.5281/zenodo.16306034
+[R6] SupraEMI recording: https://doi.org/10.5281/zenodo.4271889

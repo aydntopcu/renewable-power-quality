@@ -1,0 +1,2 @@
+dataset,events,censored,complete_events,complete_duration_min_ms,complete_duration_median_ms,complete_duration_max_ms,residual_min_pu,residual_max_pu
+OscGrid_full39_conditional,37,17,20,40.000000000000036,90.00000000000009,1010.0,0.00014239666949475928,0.8943742876704085

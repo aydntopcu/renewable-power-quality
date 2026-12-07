@@ -1,0 +1,9 @@
+experiment,partition,method,n,correct,accuracy,macro_f1
+initial_three_cause,test,saved_initial_XGBoost,27,27,1.0,1.0
+initial_three_cause,test,absolute_RMS_depth2_tree,27,27,1.0,1.0
+initial_three_cause,train,saved_initial_XGBoost,126,126,1.0,1.0
+initial_three_cause,train,absolute_RMS_depth2_tree,126,124,0.9841269841269841,0.9841179807146908
+initial_three_cause,validation,saved_initial_XGBoost,27,27,1.0,1.0
+initial_three_cause,validation,absolute_RMS_depth2_tree,27,27,1.0,1.0
+original_binary_severity_holdout,test,saved_binary_XGBoost,24,22,0.9166666666666666,0.916083916083916
+original_binary_severity_holdout,test,physical_sag_flag_rule,24,24,1.0,1.0

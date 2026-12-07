@@ -31,4 +31,4 @@ Not independent field-data validation.
 Waveform-change candidates are not confirmed independent transients.
 
 Raw data stored separately at:
-C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128
+C:\Users\USER\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128

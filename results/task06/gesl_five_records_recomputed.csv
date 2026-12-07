@@ -1,0 +1,11 @@
+ID,mode,actual_fs_Hz,candidate_count,relative_sag,relative_swell,normalization,candidate_count_and_onsets_reproduced,detector_source_sha256
+45,native,15384.615384619707,2,1,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+45,resampled_12800,12800.000000002547,3,1,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+81,native,15384.615384619707,2,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+81,resampled_12800,12800.000000002547,3,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+99,native,15384.615384619707,1,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+99,resampled_12800,12800.000000002547,2,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+137,native,15360.019206844961,2,1,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+137,resampled_12800,12779.535980094288,2,1,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+138,native,7679.041792863063,2,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b
+138,resampled_12800,12777.925543324267,3,0,0,"common first-cycle RMS, not rated voltage",True,9280e21169eeb21d18a5c2075a1c3b3c14cfbfa1b108f37c092d33334268744b

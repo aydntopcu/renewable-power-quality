@@ -1,0 +1,11 @@
+quantity,value
+f_res_no_external_grid_Hz,3761.0266711062354
+f_res_with_external_grid_Hz,1638.5479596420544
+Rd_implemented_ohm,0.2802
+Rd_one_third_Xc_at_resonance_heuristic_ohm,0.39155428366084405
+carrier_alias_frequency_Hz,2800.0
+box_average_10kHz_gain_dB,-11.751408510780594
+PV_current_derived_base_VA,97979.5897113271
+wind_generator_base_VA,18450.0
+SCR_PV_only,24.99500158365002
+SCR_PV_plus_wind_selected_bases,21.03417186363016

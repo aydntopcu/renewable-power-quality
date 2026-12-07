@@ -1,0 +1,9 @@
+method,partition,n,correct,accuracy,macro_f1
+raw,train,128,128,1.0,1.0
+raw,validation,24,24,1.0,1.0
+raw,prospective_264,264,252,0.9545454545454546,0.9544190758935934
+raw,supplementary_148,148,142,0.9594594594594594,0.9593239862270554
+normalized,train,128,128,1.0,1.0
+normalized,validation,24,24,1.0,1.0
+normalized,prospective_264,264,252,0.9545454545454546,0.9544190758935934
+normalized,supplementary_148,148,142,0.9594594594594594,0.9587850583271283

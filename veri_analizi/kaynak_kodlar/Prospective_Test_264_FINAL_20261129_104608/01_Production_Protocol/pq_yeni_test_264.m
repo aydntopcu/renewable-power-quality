@@ -15,7 +15,7 @@ function pq_yeni_test_264
 %
 % Start: pq_yeni_test_264
 
-okul = 'C:\Users\admin\Desktop\Aydan Topçu Bitirme Projesi MATLAB';
+okul = 'C:\Users\USER\Desktop\Aydan Topçu Bitirme Projesi MATLAB';
 assert(isfolder(okul), 'Proje klasoru bulunamadi: %s', okul);
 cd(okul);
 addpath(okul, '-begin');

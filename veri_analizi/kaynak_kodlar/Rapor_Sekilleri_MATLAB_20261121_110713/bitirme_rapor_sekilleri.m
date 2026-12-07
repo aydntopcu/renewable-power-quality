@@ -2,7 +2,7 @@
 % Reads existing CSV files. Does not simulate, train or alter the source CSVs.
 % No Statistics or Deep Learning Toolbox is required.
 
-klasor = fullfile('C:\Users\ayzet\Desktop\Bitirme_XGBoost', ...
+klasor = fullfile('C:\Users\USER\Desktop\Bitirme_XGBoost', ...
     'ilk_xgb_sonuclari');
 assert(isfolder(klasor), 'Sonuc klasoru bulunamadi: %s', klasor);
 

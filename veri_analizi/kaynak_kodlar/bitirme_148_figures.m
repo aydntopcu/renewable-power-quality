@@ -1,9 +1,9 @@
 function bitirme_148_figures
 % Read-only visualization of completed supplementary evaluation (R2024b).
-base='C:\Users\ayzet\Desktop\Bitirme_XGBoost';
+base='C:\Users\USER\Desktop\Bitirme_XGBoost';
 a=fullfile(base,'tp6d4df1b7_74a1_45ad_942f_894f27391b9b','supplementary_results_20261129_093923_552368');
 b=fullfile(base,'tp14a3e928_3835_46eb_918a_4a93e2ab2d31');
-raw='C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128';
+raw='C:\Users\USER\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128';
 P=readtable(fullfile(a,'predictions.csv'),'TextType','string');
 M=readtable(fullfile(a,'metrics.csv'),'TextType','string');
 D=readtable(fullfile(b,'detector_record_summary_148.csv'),'TextType','string');

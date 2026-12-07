@@ -1,0 +1,17 @@
+dataset,method,n,correct,accuracy,macro_f1_present_true_classes,cloud_support,cloud_correct
+test,new_four_cause_xgboost,29,29,1.0,1.0,2,2
+test,simple_rms_tree_depth3,29,29,1.0,1.0,2,2
+train,new_four_cause_xgboost,134,134,1.0,1.0,8,8
+train,simple_rms_tree_depth3,134,132,0.9850746268656716,0.988088485536018,8,8
+validation,new_four_cause_xgboost,29,29,1.0,1.0,2,2
+validation,simple_rms_tree_depth3,29,29,1.0,1.0,2,2
+old_generalisation_calisma_noktasi_testi_80,new_four_cause_xgboost,40,20,0.5,0.5,0,0
+old_generalisation_calisma_noktasi_testi_80,simple_rms_tree_depth3,40,40,1.0,1.0,0,0
+old_generalisation_gece_hafif_olay_testi,new_four_cause_xgboost,18,11,0.6111111111111112,0.6818181818181819,0,0
+old_generalisation_gece_hafif_olay_testi,simple_rms_tree_depth3,18,9,0.5,0.5,0,0
+old_generalisation_kontrollu_cukur,new_four_cause_xgboost,4,4,1.0,1.0,0,0
+old_generalisation_kontrollu_cukur,simple_rms_tree_depth3,4,4,1.0,1.0,0,0
+old_generalisation_kontrollu_cukur_yuk_tekrari,new_four_cause_xgboost,8,8,1.0,1.0,0,0
+old_generalisation_kontrollu_cukur_yuk_tekrari,simple_rms_tree_depth3,8,8,1.0,1.0,0,0
+old_generalisation_ruzgar_hiz_testi,new_four_cause_xgboost,80,79,0.9875,0.9937106918238994,0,0
+old_generalisation_ruzgar_hiz_testi,simple_rms_tree_depth3,80,68,0.85,0.918918918918919,0,0

@@ -1,0 +1,28 @@
+requirement,item,status,evidence_or_action
+Feedback 1,PCC waveform / RMS / spectrum,DONE,"Cloud, grid, P/Q load, Kaimal and EOG plotted from saved records; physical switching and high-irradiance DC-link plots added."
+Feedback 2,Cloud class with source-day split,DONE - EXPLORATORY,12 measured-input cloud days: 8 train / 2 validation / 2 test; original non-cloud split retained. Cloud test n=2.
+Feedback 2,Unused old-run generalisation,DONE FOR ELIGIBLE SUBSETS,"Old wind-speed 80, mild 18, controlled 12, operating-point 40 eligible single-cause runs evaluated in new cause experiment; full 80 operating-point four-condition result retained."
+Feedback 2,SHAP,DONE,"Exact contributions for original three-cause, frozen four-condition and new cloud models; saved original models unchanged."
+Feedback 2,Simple physical baseline,DONE,Original 27-run test: simple RMS tree 27/27; original 24-run severity holdout: sag rule 24/24 vs XGBoost 22/24; frozen-model temporal baseline also evaluated.
+Feedback 2,All-run inverter provenance,DOCUMENTED WITH HISTORICAL LIMIT,"1139 metadata reads; 676 model hashes match switched snapshot, 463 historical runs lack model hash. Shared path alone not proof."
+Feedback 2,10 kHz aliasing,CALCULATED - LIMITATION,12.8 kHz folds carrier to 2.8 kHz; rectangular averaging is not a sufficient anti-alias filter. Frozen data not changed.
+Feedback 2,Haar D1-D6 justification,CALCULATED,Nominal bands 100 Hz-6.4 kHz; does not directly resolve sub-50 Hz envelopes; little attribution in current cause model.
+Feedback 2,LCL resonance / Rd re-check,PASSIVE CHECK ONLY,"1.639 kHz with grid, Rd heuristic 0.392 ohm vs implemented 0.2802 ohm. No closed-loop stability claim."
+Feedback 3,Supervisor and AI contribution statement,DRAFT AND INVENTORY SUPPLIED,"03 November component inventory verified; contribution/AI draft needs student review against actual use, not invented independent authorship."
+Core 1,Grid / PV / Type 4 / controls / inertia,EXISTING,Existing second draft and 14 November verification; no model change or average-model return.
+Core 1,Time-step convergence,UNVERIFIED,Normal/Accelerator comparison is not convergence. No separate final-model halved-step result verified.
+Core 1,SCR,CALCULATED,"PV-only 24.995; selected PV+wind apparent-power bases 21.034; upstream series equivalent, not full fault study."
+Core 2,Three operating points / IEEE 519 and 1547,EXISTING,Retain second-draft Table 14 and limited engineering comparisons; no full standards conformity.
+Core 2,Carrier-band attenuation,RESULT CHECKED,"Existing raw-verification CSV: 19.078-19.082 dB, three phases; distinct from low-order THD."
+Core 3,Sag / swell / transient unit validation,EXISTING + CHECKED,Four original tests; 1008 sag trials and 226 transient cases; threshold and dead-time limitations retained.
+Core 3,Physical switching transient,VERIFIED FOR ONE PHYSICAL CASE,10 kvar capacitor energisation in switched grid copy; one matched candidate at +39.0625 microseconds; frozen detector unchanged. Not a general transient accuracy claim.
+Core 4,Four-condition frozen XGBoost,VERIFIED,264:252 correct; 148:142 correct; exact saved predictions reproduced with original model hash.
+Core 4,Both split protocols,EXISTING,Initial random/severity holdout plus grouped four-condition experiments; model/protocol names kept separate.
+Core 4,Four-class permutation,VERIFIED,199 within-quartet permutations; observed mean fold F1 0.960411; corrected p 0.005; selection not repeated.
+Core 4,Sag/no-sag type XGBoost,EXISTING + CHECKED,Detector-derived labels; 84-feature and 81-feature diagnostic ablation; not independent ground truth.
+Core 4,Harmonic/transient type and switching cause classes,SCOPE GAP,Harmonic measurements / change candidates do not provide independent labelled cause/type classifiers. No artificial labels added.
+Core 4,Conditional cause confusion matrices,VERIFIED FOR SAG,264 and 148 partitions; sag present/absent; other disturbance types not claimed.
+Core 5,Noise sweep,VERIFIED,Baseline 95.45%; 40/30/20/10 dB: 71.21/67.42/63.64/59.09%; added to stored measured records.
+Core 5,Overlap and second wind profile,VERIFIED WITH STATED PROFILE SCOPE,40 test-only raised-cosine wind records exactly reconstructed from metadata and source; deliberately not called IEC EOG. Separate EOG input also checked. Pilot scores retained.
+Core 6,Reality check excluding IEEE DataPort,RETAIN EXISTING EVIDENCE,Existing OscGrid and other source-specific checks retained separately; no field-ML or natural-transient accuracy invented.
+Feedback 4,Final manuscript / mandatory sections / Gantt,EXCLUDED THIS TURN,Final reporting excluded by user; technical notes provided for later integration.

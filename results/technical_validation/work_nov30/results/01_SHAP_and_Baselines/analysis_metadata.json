@@ -1,0 +1,20 @@
+{
+  "model_sha256": "acbce4588f1c5eb02bfb047b37b25791ff16f706c7d7076456b4c79c2ebc5a41",
+  "xgboost": "3.2.0",
+  "original_model_retrained": false,
+  "original_model_file_modified": false,
+  "baseline_training_records": 128,
+  "baseline_training_groups": 32,
+  "baseline_specification": "Two depth-2 decision trees, min_samples_leaf=4, no search; post-hoc comparisons.",
+  "shap": "Native exact pred_contribs, raw class margins, additive bias included, no probability attribution.",
+  "caution": "SHAP explains this fitted model, not physical causality. Baselines are post-hoc and do not establish amplitude independence.",
+  "sources": {
+    "audit_nov29/bitirme/Prospective_Test_264_FINAL_20261129_104608/04_Frozen_XGBoost/frozen_selected_model.json": "acbce4588f1c5eb02bfb047b37b25791ff16f706c7d7076456b4c79c2ebc5a41",
+    "upload/features_event_aligned_2s_344.csv": "edb38c84864f0182486a4a34b1ceb21f8b7937c3b142ccd5a865da71055cd354",
+    "upload/delta_rms_train_validation_152.csv": "4b75d3a21b3adadeba97e71a5c929ed09b3409d2ff345ff3fd32ab7c21d7d1a1",
+    "upload/delta_rms_comparison_192.csv": "8b034a4b91a17f5ac3d271c506a9e8c3eeda6cf771b2b6d901c9150e628566f1"
+  },
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0"
+}

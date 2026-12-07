@@ -1,0 +1,21 @@
+{
+  "source_MD5": "3b81195ed8fd3ea42fd1b7a2f61199cc",
+  "source_rows": 288000,
+  "finite_rows": 287992,
+  "harmonic_columns": 40,
+  "interharmonic_first_subgroup_excluded": true,
+  "all_nan_final_interharmonic_subgroup_omitted": true,
+  "max_THDS_ratio_reconstruction_error": 2.7755575615628914e-17,
+  "max_TIHDS_ratio_reconstruction_error": 2.168404344971009e-18,
+  "power_threshold_per_inverter_W": 100,
+  "ON_buffers_s": [
+    10,
+    2
+  ],
+  "OFF_buffers_s": [
+    2,
+    10
+  ],
+  "scope": "Independent declared reanalysis of published grouped spectra. Saved original summary retained separately; no threshold tuning to match it. Correlated windows are not independent experiments.",
+  "original_summary": "KIT_PV_Check_20261129_194257/distortion_summary.csv"
+}

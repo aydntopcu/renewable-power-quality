@@ -1,0 +1,6 @@
+file_name,raw_sha256,samples,fs_Hz,rms_method,zoom_start_s,zoom_end_s,spectrum_start_s,spectrum_sample_count,phase_min_pu
+bulut_0006.mat,c88efd80876ca599cf8177884b97611b3cd101c13ab337b306ae8e4d866e7a3f,128000,12800,"one-cycle integral refreshed every half-cycle, nominal time grid",1.7700390624999998,1.8900390624999996,1.0000390625,2560,0.9847151034248474
+sag_d190_t230.mat,36a0347c15f7e3e9fec7af8409b24c0c25a9250f495eddf3afa48867ce3756db,128000,12800,"one-cycle integral refreshed every half-cycle, nominal time grid",3.3400390625,3.4600390625,1.0000390625,2560,0.8253794202411465
+hafif_yuk_adimi_0001.mat,152769ce4c2cd9728a3e91e53d2845373ab39220ab94c47471a09100f0a5f02c,128000,12800,"one-cycle integral refreshed every half-cycle, nominal time grid",3.4900390624999997,3.6100390625,1.0000390625,2560,1.0062622309043034
+ruzgar_turbulansi_0001.mat,9fa49038162550a4a0c06080cd51f4f3a62d95de84b10d4a2a226ed7e9dee57a,128000,12800,"one-cycle integral refreshed every half-cycle, nominal time grid",7.070039062499999,7.1900390624999995,1.0000390625,2560,1.0060976516592013
+iec_eog_nominal_h_pwm.mat,177b415cde2d829f375903f1e26ec2084afbb32e7934998e697965a58ebc81e2,179200,12800,"one-cycle integral refreshed every half-cycle, nominal time grid",4.580039062499999,4.700039062499999,1.0000390625,2560,1.006724318825961

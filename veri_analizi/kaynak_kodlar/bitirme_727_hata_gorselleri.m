@@ -1,7 +1,7 @@
 function bitirme_727_hata_gorselleri
 % Post-hoc illustrations from actual saved waveforms, NOT new model tests.
 % 20 ms non-overlapping RMS, phase A only. NOT the event detector.
-varsayilan = 'C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\Ek_Veriler_304\uzun_uretim_264';
+varsayilan = 'C:\Users\USER\Desktop\Bitirme_Veri_Yedek\Ek_Veriler_304\uzun_uretim_264';
 if isfolder(varsayilan)
     kaynak = varsayilan;
 else

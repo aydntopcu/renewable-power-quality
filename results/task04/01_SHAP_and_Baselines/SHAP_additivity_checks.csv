@@ -1,0 +1,8 @@
+partition,max_abs_margin_additivity_error,n
+training_descriptive,1.1920928955078125e-06,128
+validation_postdevelopment,1.1920928955078125e-06,24
+old_separate_operating_point_comparison_postdevelopment,9.5367431640625e-07,80
+old_held_out_mild_groups_postdevelopment,9.5367431640625e-07,88
+old_test_postdevelopment,9.5367431640625e-07,24
+prospective_264,1.1920928955078125e-06,264
+supplementary_148,1.1920928955078125e-06,148

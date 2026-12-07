@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: Please cite this graduation project when referring to this research.
+title: Data-Driven Analysis of the Physical Root Causes of Power Quality Disturbances in Renewable Energy Systems
+type: software
+authors:
+  - family-names: Topçu
+    given-names: Zehra Aydan
+    affiliation: İstanbul Kültür University
+repository-code: https://github.com/aydntopcu/renewable-power-quality
+keywords:
+  - power quality
+  - renewable energy
+  - MATLAB
+  - Simulink
+  - XGBoost
+  - signal processing
+  - root cause classification

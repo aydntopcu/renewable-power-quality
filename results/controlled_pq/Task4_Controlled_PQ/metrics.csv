@@ -1,0 +1,5 @@
+split,n,accuracy,macro_f1
+parameter_holdout,500,0.27,0.19555930942403157
+test,500,1.0,1.0
+train,1500,1.0,1.0
+validation,500,0.998,0.99799994999875

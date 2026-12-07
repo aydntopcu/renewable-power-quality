@@ -1,7 +1,7 @@
 function bitirme_ek_test_96_ozellik
 % Feature extraction only. No prediction, fitting or selection.
-root='C:\Users\ayzet\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128';
-base='C:\Users\ayzet\Desktop\Bitirme_XGBoost';
+root='C:\Users\USER\Desktop\Bitirme_Veri_Yedek\ek_test_32saat_20261128';
+base='C:\Users\USER\Desktop\Bitirme_XGBoost';
 [ad,yol]=uigetfile('*.csv','Eski features_full_10s_727.csv dosyasini secin');
 if isequal(ad,0),return;end
 old=readtable(fullfile(yol,ad),'Delimiter',',','TextType','string','VariableNamingRule','preserve');

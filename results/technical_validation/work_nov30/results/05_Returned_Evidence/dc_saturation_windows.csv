@@ -1,0 +1,3 @@
+window,start_s,end_s,samples,vdc_mean_V,vdc_filtered_mean_V,id_command_mean_A,limited_samples,active_samples
+reference,2.8,3.0,4000,870.000139114552,870.0001081991361,147.7200880653629,0,4000
+high_irradiance,8.0,9.0,20000,973.2165442936074,973.216220808211,200.0,20000,20000
