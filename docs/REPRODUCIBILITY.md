@@ -5,7 +5,14 @@
 MATLAB R2024b, Simulink, Simscape, Simscape Electrical including Specialized Power Systems, and Stateflow.
 
 Python dependencies are listed in requirements.txt.
-Exact historical Python package versions are not specified.
+The two frozen-evaluation metadata files record Python 3.10.8, NumPy 2.2.6,
+pandas 2.3.3, scikit-learn 1.7.2 and XGBoost 3.2.0. These are captured in
+`requirements-frozen.txt` for the portable frozen evaluator. A complete environment
+lockfile for all historical experiments is not available.
+
+Start with `python tools/verify_archive.py` for a read-only check with no simulation,
+training or fresh prediction. See [RUNNING.md](RUNNING.md) and
+[EXPERIMENT_MAP.md](EXPERIMENT_MAP.md) for executable and archival entry points.
 
 ## Model Snapshots
 

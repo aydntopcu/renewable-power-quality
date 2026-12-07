@@ -18,6 +18,35 @@ This research investigates the identification of the physical root causes of pow
 
 The study distinguishes between observable power quality disturbance types and their underlying physical causes. Three-phase voltage and current measurements at the point of common coupling (PCC) are used to investigate whether disturbances originating from renewable generation, load variations and upstream grid conditions can be differentiated.
 
+## Start Here: Check the Archived Results
+
+From the repository root, run the following short, read-only check with Python 3.10 or later:
+
+```bash
+python tools/verify_archive.py
+```
+
+This uses only Python's standard library. It checks the two Simulink snapshot hashes,
+the frozen classifier hashes, the 264/148 feature-table schemas, stored predictions,
+and the cloud source-day separation. It does **not** launch MATLAB, simulate, train,
+change the model, or make fresh predictions.
+
+To make fresh predictions from the **existing archived features**, use a virtual
+environment and the recorded frozen-evaluation dependency subset:
+
+```bash
+python -m pip install -r requirements-frozen.txt
+python python/evaluate_frozen_archive.py --evaluate
+```
+
+The evaluator refuses to overwrite an existing output directory, never calls a
+training method, and checks fresh labels against the archived labels. Without
+`--evaluate`, it checks inputs only. This reproduces the two frozen feature-table
+evaluations, not the preceding raw-waveform simulations or every research experiment.
+
+See [docs/RUNNING.md](docs/RUNNING.md) for commands and input requirements, and
+[docs/EXPERIMENT_MAP.md](docs/EXPERIMENT_MAP.md) for the evidence/source-code map.
+
 ## Research Objectives
 
 - Develop a physically representative renewable-energy-integrated distribution network.
@@ -187,7 +216,8 @@ Install the listed dependencies using:
 pip install -r requirements.txt
 ````
 
-Exact historical Python package versions are not specified.
+The recorded dependency versions for the two frozen evaluations are provided in
+`requirements-frozen.txt`. Historical versions for other analyses are not fully locked.
 
 ## Reproducibility
 

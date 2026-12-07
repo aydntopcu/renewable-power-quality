@@ -40,3 +40,6 @@ GitHub_Publication_Check.txt
 **/evidence_file_paths.csv
 **/supervisor_package_component_inventory.csv
 **/evidence_copy_status.csv
+
+# Portable frozen-evaluation outputs
+/reproduced_results/
